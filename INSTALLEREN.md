@@ -34,6 +34,19 @@ Heb je de Claude-app? Dan kan Claude in Bouwblok voor je tekenen, bijvoorbeeld e
   zet het project in een GitHub-repository; de bouwopdracht `.github/workflows/programma-bouwen.yml`
   bouwt dan bij elke push de Windows- én Mac-versie (te downloaden onder **Actions → Artifacts**).
   Met een versie-tag (`git tag v0.2.0` + `git push --tags`) komen ze ook als downloads bij een **Release**.
+- **Eenmalig het project op GitHub zetten** (git en de eerste commit staan al klaar):
+  1. Log in op github.com en kies **New repository**. Geef het een naam (bijv. `bouwblok`),
+     vink níets aan bij "Initialize" (geen README, geen .gitignore) en klik **Create repository**.
+     Kies *Private* als je de code niet openbaar wilt maken.
+  2. Voer in deze map uit (vervang `JOUWNAAM` door je GitHub-gebruikersnaam):
+     ```
+     git remote add origin https://github.com/JOUWNAAM/bouwblok.git
+     git push -u origin main
+     ```
+     Bij de eerste keer opent er een venster om in te loggen bij GitHub.
+  3. Ga op GitHub naar **Actions**: na ± 10 minuten staan daar `Bouwblok-Windows` en `Bouwblok-macOS` klaar om te downloaden.
+  4. Een versie voor iedereen: verhoog `version` in `package.json`, commit, en voer uit
+     `git tag v0.1.0` en `git push --tags`. De installatieprogramma's komen dan onder **Releases**.
 - Verhoog eerst `version` in `package.json`.
 - Programma testen zonder installeren: `npm run app`.
 - Om de waarschuwingen van Windows en Mac weg te krijgen is ondertekening nodig:
