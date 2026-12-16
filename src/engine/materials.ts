@@ -377,12 +377,15 @@ export function clampRelief(v: unknown): number {
   return typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0;
 }
 
-/** Vervaging met een vierkant venster, herhalend over de randen (het patroon loopt door). */
-function boxBlur(src: Float32Array, size: number, r: number): Float32Array<ArrayBuffer> {
+/**
+ * Vervaging met een vierkant venster. Standaard herhalend over de randen (het
+ * patroon loopt door); met `clamp` wordt de rand herhaald (voor een gewone foto).
+ */
+function boxBlur(src: Float32Array, size: number, r: number, clamp = false): Float32Array<ArrayBuffer> {
   const tmp = new Float32Array(src.length);
   const out = new Float32Array(src.length);
   const n = 2 * r + 1;
-  const wrap = (v: number) => ((v % size) + size) % size;
+  const wrap = clamp ? (v: number) => (v < 0 ? 0 : v >= size ? size - 1 : v) : (v: number) => ((v % size) + size) % size;
   for (let y = 0; y < size; y++) {
     const row = y * size;
     let sum = 0;
@@ -403,6 +406,235 @@ function boxBlur(src: Float32Array, size: number, r: number): Float32Array<Array
   return out;
 }
 
+function luminance(rgba: Uint8ClampedArray, count: number): Float32Array<ArrayBuffer> {
+  const lum = new Float32Array(count);
+  for (let i = 0; i < count; i++) lum[i] = (0.299 * rgba[i * 4] + 0.587 * rgba[i * 4 + 1] + 0.114 * rgba[i * 4 + 2]) / 255;
+  return lum;
+}
+
+/** De fijne structuur van een patroon: helderheid min de omgeving (grote vlekken weg). */
+function detail(rgba: Uint8ClampedArray, size: number): Float32Array<ArrayBuffer> {
+  const count = size * size;
+  const lum = luminance(rgba, count);
+  const r = Math.max(2, Math.round(size / 20));
+  const broad = boxBlur(boxBlur(lum, size, r), size, r);
+  for (let i = 0; i < count; i++) lum[i] -= broad[i];
+  return lum;
+}
+
+/**
+ * Raadt of de voegen/naden in een patroon lichter zijn dan de rest (zoals
+ * lichte mortel tussen rode stenen). Dan moet hoog en laag om: de lichte
+ * lijnen liggen juist dieper. Kijkt naar de scheefheid van de fijne
+ * structuur: weinig, maar sterk afwijkende pixels zijn de voegen.
+ */
+export function guessInvert(rgba: Uint8ClampedArray, size: number): boolean {
+  const h = detail(rgba, size);
+  let m2 = 0;
+  let m3 = 0;
+  for (let i = 0; i < h.length; i++) {
+    m2 += h[i] * h[i];
+    m3 += h[i] * h[i] * h[i];
+  }
+  m2 /= h.length;
+  m3 /= h.length;
+  if (m2 < 1e-6) return false;
+  const skew = m3 / Math.pow(m2, 1.5);
+  return skew > 0.25;
+}
+
+/**
+ * Haalt de belichting uit een foto: grote lichte en donkere vlekken (zon,
+ * schaduw, flitser) worden gelijkgetrokken, de fijne structuur blijft.
+ * Werkt op een vierkante foto (nog niet herhalend).
+ */
+export function evenLighting(rgba: Uint8ClampedArray, size: number): Uint8ClampedArray {
+  const count = size * size;
+  const lum = luminance(rgba, count);
+  const r = Math.max(4, Math.round(size / 8));
+  const broad = boxBlur(boxBlur(lum, size, r, true), size, r, true);
+  let mean = 0;
+  for (let i = 0; i < count; i++) mean += lum[i];
+  mean /= count;
+  const out = new Uint8ClampedArray(rgba.length);
+  for (let i = 0; i < count; i++) {
+    const f = Math.min(1.8, Math.max(0.55, mean / Math.max(broad[i], 0.02)));
+    out[i * 4] = rgba[i * 4] * f;
+    out[i * 4 + 1] = rgba[i * 4 + 1] * f;
+    out[i * 4 + 2] = rgba[i * 4 + 2] * f;
+    out[i * 4 + 3] = 255;
+  }
+  return out;
+}
+
+/** Een punt op de foto (in pixels). Volgorde van hoeken: linksboven, rechtsboven, rechtsonder, linksonder. */
+export type Pt = [number, number];
+
+/** Rekent de perspectief-omzetting (homografie) uit die de 4 punten `from` op `to` legt. */
+export function solveHomography(from: Pt[], to: Pt[]): number[] {
+  // 8 vergelijkingen, 8 onbekenden (h8 = 1)
+  const A: number[][] = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = from[i];
+    const [u, v] = to[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u]);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y, v]);
+  }
+  for (let c = 0; c < 8; c++) {
+    let p = c;
+    for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    const d = A[c][c] || 1e-12;
+    for (let r = 0; r < 8; r++) {
+      if (r === c) continue;
+      const f = A[r][c] / d;
+      for (let k = c; k < 9; k++) A[r][k] -= f * A[c][k];
+    }
+  }
+  const h = A.map((row, i) => row[8] / (A[i][i] || 1e-12));
+  return [...h, 1];
+}
+
+export function applyHomography(H: number[], [x, y]: Pt): Pt {
+  const w = H[6] * x + H[7] * y + H[8];
+  return [(H[0] * x + H[1] * y + H[2]) / w, (H[3] * x + H[4] * y + H[5]) / w];
+}
+
+/**
+ * Trekt een scheef gefotografeerd vlak recht: het stuk binnen de 4 hoeken
+ * (linksboven, rechtsboven, rechtsonder, linksonder) wordt een vierkant van
+ * `size` × `size` pixels.
+ */
+export function warpQuad(src: Uint8ClampedArray, w: number, h: number, corners: Pt[], size: number): Uint8ClampedArray {
+  const H = solveHomography(
+    [
+      [0, 0],
+      [size, 0],
+      [size, size],
+      [0, size],
+    ],
+    corners,
+  );
+  const out = new Uint8ClampedArray(size * size * 4);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      let [sx, sy] = applyHomography(H, [x + 0.5, y + 0.5]);
+      sx = Math.min(w - 1, Math.max(0, sx - 0.5));
+      sy = Math.min(h - 1, Math.max(0, sy - 0.5));
+      const x0 = Math.floor(sx);
+      const y0 = Math.floor(sy);
+      const x1 = Math.min(w - 1, x0 + 1);
+      const y1 = Math.min(h - 1, y0 + 1);
+      const fx = sx - x0;
+      const fy = sy - y0;
+      const o = (y * size + x) * 4;
+      for (let n = 0; n < 3; n++) {
+        const a = src[(y0 * w + x0) * 4 + n];
+        const b = src[(y0 * w + x1) * 4 + n];
+        const c = src[(y1 * w + x0) * 4 + n];
+        const d = src[(y1 * w + x1) * 4 + n];
+        out[o + n] = (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+      }
+      out[o + 3] = 255;
+    }
+  return out;
+}
+
+/** Sterkste herhaling (in pixels) in een rondlopend profiel, met hoe duidelijk die is (0–1). */
+function period(profile: Float32Array, min: number, max: number): { lag: number; strength: number } {
+  const n = profile.length;
+  let mean = 0;
+  for (const v of profile) mean += v;
+  mean /= n;
+  const p = profile.map((v) => v - mean);
+  let r0 = 0;
+  for (const v of p) r0 += v * v;
+  if (r0 < 1e-9) return { lag: 0, strength: 0 };
+  const R = (k: number) => {
+    let s = 0;
+    for (let i = 0; i < n; i++) s += p[i] * p[(i + k) % n];
+    return s / r0;
+  };
+  const rs: number[] = [];
+  for (let k = 0; k <= max + 1; k++) rs.push(k >= min - 1 ? R(k) : 0);
+  let best = 0;
+  for (let k = min; k <= max; k++) best = Math.max(best, rs[k]);
+  if (best <= 0) return { lag: 0, strength: 0 };
+  // De kleinste duidelijke top (niet een veelvoud ervan)
+  for (let k = min; k <= max; k++) if (rs[k] >= rs[k - 1] && rs[k] >= rs[k + 1] && rs[k] >= 0.8 * best) return { lag: k, strength: rs[k] };
+  return { lag: 0, strength: 0 };
+}
+
+/** Hoogte van één laag metselwerk (Waalformaat: 50 mm steen + 12,5 mm voeg). */
+export const COURSE_HEIGHT = 0.0625;
+
+/**
+ * Herkent metselwerk: horizontale voegen op vaste afstand, en binnen elke laag
+ * stootvoegen op ongeveer 3,5 keer die afstand (een steen is ± 21 cm lang).
+ * Geeft het aantal lagen in het patroon, of null als het geen metselwerk lijkt.
+ */
+export function guessCourses(rgba: Uint8ClampedArray, size: number, invert: boolean): number | null {
+  const h = detail(rgba, size);
+  if (invert) for (let i = 0; i < h.length; i++) h[i] = -h[i];
+  // Rijprofiel: voegen zijn laagtes over de hele breedte
+  const rows = new Float32Array(size);
+  for (let y = 0; y < size; y++) {
+    let s = 0;
+    for (let x = 0; x < size; x++) s += h[y * size + x];
+    rows[y] = s / size;
+  }
+  const { lag, strength } = period(rows, Math.max(4, Math.round(size / 40)), Math.round(size / 3));
+  if (!lag || strength < 0.3) return null;
+  // Waar liggen de voegen? (fase met de laagste waarden)
+  let phase = 0;
+  let low = Infinity;
+  for (let f = 0; f < lag; f++) {
+    let s = 0;
+    for (let y = f; y < size; y += lag) s += rows[y];
+    if (s < low) {
+      low = s;
+      phase = f;
+    }
+  }
+  // Binnen elke laag: stootvoegen op ± 3,5 keer de laaghoogte?
+  let hits = 0;
+  let bands = 0;
+  const profiles: { col: Float32Array; len: number }[] = [];
+  for (let y0 = phase; y0 + lag <= phase + size; y0 += lag) {
+    const col = new Float32Array(size);
+    const a = Math.round(lag * 0.3);
+    const b = Math.round(lag * 0.7);
+    for (let x = 0; x < size; x++) {
+      let s = 0;
+      for (let y = y0 + a; y <= y0 + b; y++) s += h[(y % size) * size + x];
+      col[x] = s;
+    }
+    const p = period(col, Math.round(lag * 2.4), Math.min(Math.round(lag * 5), Math.floor(size / 2)));
+    bands++;
+    if (p.lag && p.strength > 0.25) hits++;
+    profiles.push({ col, len: p.lag });
+  }
+  if (bands === 0 || hits / bands < 0.5) return null;
+  // Halfsteens verband: de stootvoegen van de volgende laag liggen een halve steen verschoven
+  const corr = (a: Float32Array, b: Float32Array, shift: number) => {
+    let s = 0;
+    for (let x = 0; x < size; x++) s += a[x] * b[(x + shift) % size];
+    return s;
+  };
+  let pairs = 0;
+  let staggered = 0;
+  for (let i = 0; i + 1 < profiles.length; i++) {
+    const { col: a, len } = profiles[i];
+    if (!len) continue;
+    pairs++;
+    const b = profiles[i + 1].col;
+    const half = Math.round(len / 2);
+    if (corr(a, b, half) > corr(a, b, 0) && corr(a, b, size - half) > corr(a, b, 0)) staggered++;
+  }
+  if (pairs === 0 || staggered / pairs < 0.6) return null;
+  return Math.round((size / lag) * 10) / 10;
+}
+
 /**
  * Maakt van een foto (RGBA-pixels, vierkant) een reliëfkaart ("normal map").
  * Donkere delen (voegen, nerven, kieren) worden laagtes, lichte delen hoogtes;
@@ -411,12 +643,8 @@ function boxBlur(src: Float32Array, size: number, r: number): Float32Array<Array
  */
 export function heightToNormal(rgba: Uint8ClampedArray, size: number, invert: boolean): Uint8ClampedArray {
   const count = size * size;
-  const lum = new Float32Array(count);
-  for (let i = 0; i < count; i++) lum[i] = (0.299 * rgba[i * 4] + 0.587 * rgba[i * 4 + 1] + 0.114 * rgba[i * 4 + 2]) / 255;
-  const r = Math.max(2, Math.round(size / 20));
-  const broad = boxBlur(boxBlur(lum, size, r), size, r);
-  let h: Float32Array = new Float32Array(count);
-  for (let i = 0; i < count; i++) h[i] = (lum[i] - broad[i]) * (invert ? -1 : 1);
+  let h: Float32Array = detail(rgba, size);
+  if (invert) for (let i = 0; i < count; i++) h[i] = -h[i];
   h = boxBlur(h, size, 1);
   let sq = 0;
   for (let i = 0; i < count; i++) sq += h[i] * h[i];
@@ -526,17 +754,62 @@ export function allMaterials(): MaterialDef[] {
   return [...MATERIALS, ...custom.values()];
 }
 
+/** De pixels van een foto (verkleind tot hoogstens `max` pixels breed of hoog). */
+export interface PhotoPixels {
+  data: Uint8ClampedArray;
+  w: number;
+  h: number;
+}
+
+export function photoPixels(img: CanvasImageSource & { width: number; height: number }, max = 1600): PhotoPixels {
+  const k = Math.min(1, max / Math.max(img.width, img.height));
+  const w = Math.max(1, Math.round(img.width * k));
+  const h = Math.max(1, Math.round(img.height * k));
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const g = c.getContext('2d')!;
+  g.drawImage(img, 0, 0, w, h);
+  return { data: g.getImageData(0, 0, w, h).data, w, h };
+}
+
+/** Standaard-hoeken: het grootste vierkant in het midden van de foto. */
+export function defaultCorners(w: number, h: number): Pt[] {
+  const side = Math.min(w, h);
+  const x = (w - side) / 2;
+  const y = (h - side) / 2;
+  return [
+    [x, y],
+    [x + side, y],
+    [x + side, y + side],
+    [x, y + side],
+  ];
+}
+
+export interface PatternOptions {
+  /** Hoeken van het vlak op de foto (linksboven, rechtsboven, rechtsonder, linksonder). */
+  corners?: Pt[] | null;
+  /** Randen laten overlopen, zodat het herhalen niet opvalt. */
+  seamless: boolean;
+  /** Lichte en donkere vlekken van de belichting weghalen. */
+  evenLight?: boolean;
+}
+
 /**
- * Maakt van een foto een vierkant patroon van 512 × 512. Met `seamless` lopen
- * de randen naadloos in elkaar over als het patroon herhaald wordt.
+ * Maakt van een foto een vierkant patroon van 512 × 512: het stuk binnen de
+ * hoeken wordt rechtgetrokken, desgewenst gelijkmatig belicht en naadloos
+ * gemaakt (de randen lopen in elkaar over als het patroon herhaald wordt).
  */
-export function photoToPattern(img: CanvasImageSource & { width: number; height: number }, seamless: boolean): HTMLCanvasElement {
+export function photoToPattern(photo: PhotoPixels, opts: PatternOptions): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = c.height = S;
   const g = c.getContext('2d')!;
-  const side = Math.min(img.width, img.height);
-  g.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
-  if (!seamless) return c;
+  let px = warpQuad(photo.data, photo.w, photo.h, opts.corners ?? defaultCorners(photo.w, photo.h), S);
+  if (opts.evenLight) px = evenLighting(px, S);
+  const id = g.createImageData(S, S);
+  id.data.set(px);
+  g.putImageData(id, 0, 0);
+  if (!opts.seamless) return c;
   // Twee keer mengen met een half verschoven kopie: eerst links-rechts, dan boven-onder.
   // Aan de randen komt de verschoven kopie (die loopt daar door), in het midden het origineel.
   const h = S / 2;

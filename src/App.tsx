@@ -7,7 +7,9 @@ import type { ExampleProject } from './engine/examples';
 import { FURNITURE, FURNITURE_GROUPS, findFurniture } from './engine/library';
 import { MATERIAL_GROUPS, allMaterials, findMaterial, materialThumb } from './engine/materials';
 import { MaterialPhotoDialog, OwnMaterialRelief } from './MaterialPhoto';
-import { importModel } from './engine/models';
+import type * as THREE from 'three';
+import { addGeneratedModel, importModel } from './engine/models';
+import { FurniturePhotoDialog } from './FurniturePhoto';
 import { Tour, tourDone } from './Tour';
 import { Menu } from './Menu';
 import { VersionsDialog } from './Versions';
@@ -223,6 +225,7 @@ export default function App() {
   const studioOpen = useRef(false);
   const [describe, setDescribe] = useState(false);
   const [examples, setExamples] = useState(false);
+  const [furniturePhoto, setFurniturePhoto] = useState(false);
   const [vpReady, setVpReady] = useState<Viewport | null>(null);
   studioOpen.current = studio || !!planner || tour || versions || elev || describe || examples;
 
@@ -297,6 +300,15 @@ export default function App() {
         }),
       );
     });
+  };
+  const placePhotoModel = async (model: THREE.Object3D, name: string) => {
+    const vp = vpRef.current;
+    if (!vp) return;
+    const obj = await addGeneratedModel(model, name, vp.viewCenter());
+    store.add(obj);
+    store.set({ tool: 'select' });
+    setFurniturePhoto(false);
+    vp.flash(t('{name} geplaatst ({w} × {d} × {h} m). Verplaats het met M, draai het met Q.', { name: obj.name, w: fmtNum(obj.w), d: fmtNum(obj.d), h: fmtNum(obj.h) }));
   };
   const exportGlb = () => {
     vpRef.current?.cancel();
@@ -420,6 +432,7 @@ export default function App() {
               { label: t('Eerdere versies…'), onClick: () => setVersions(true), title: t('Automatische reservekopieën terugzetten') },
               '-',
               { label: t('3D-model importeren (.glb)…'), onClick: importGlb, title: t('Een 3D-model (.glb) toevoegen, bijv. van Sketchfab of uit Blender') },
+              { label: t('Meubel van een foto…'), onClick: () => setFurniturePhoto(true), title: t('Van een foto van een meubel (voorkant, eventueel ook zijkant) een 3D-model maken') },
               { label: t('Exporteren als 3D-model (.glb)'), onClick: exportGlb, title: t('Het hele ontwerp als 3D-bestand (.glb) voor Blender, SketchUp of 3D-printen') },
               { label: t('Exporteren als plaatje (.png)'), onClick: exportPng, title: t('Het huidige beeld als plaatje (.png), zonder raster') },
               '-',
@@ -531,7 +544,7 @@ export default function App() {
 
       <aside className="sidepanel">
         {state.tool === 'paint' && <PaintPanel />}
-        {state.tool === 'place' && <LibraryPanel />}
+        {state.tool === 'place' && <LibraryPanel onPhoto={() => setFurniturePhoto(true)} />}
         <LevelsPanel />
         {(state.tool === 'wall' || state.tool === 'room') && <WallSettings room={state.tool === 'room'} />}
         {state.tool === 'opening' && <OpeningSettings />}
@@ -635,6 +648,7 @@ export default function App() {
           }}
         />
       )}
+      {furniturePhoto && <FurniturePhotoDialog onClose={() => setFurniturePhoto(false)} onPlace={placePhotoModel} />}
       {elev && vpRef.current && <ElevationScreen vp={vpRef.current} onClose={() => setElev(false)} />}
       {studio && vpRef.current && <RenderStudioScreen vp={vpRef.current} onClose={() => setStudio(false)} />}
       </Suspense>
@@ -1162,11 +1176,14 @@ function PaintPanel() {
   );
 }
 
-function LibraryPanel() {
+function LibraryPanel({ onPhoto }: { onPhoto: () => void }) {
   const s = useSyncExternalStore(store.subscribe, store.getState);
   return (
     <section>
       <h2>{t('Meubels')}</h2>
+      <button className="wide photo-furniture" onClick={onPhoto} title={t('Van een foto van een meubel (voorkant, eventueel ook zijkant) een 3D-model maken')}>
+        {t('+ Meubel van een foto…')}
+      </button>
       {FURNITURE_GROUPS.map((g) => (
         <div key={g} className="matgroup">
           <h3>{t(g)}</h3>

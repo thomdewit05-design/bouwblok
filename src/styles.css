@@ -1377,17 +1377,74 @@ p.empty.small {
   background: transparent;
 }
 .dialog.material-photo {
-  width: min(620px, calc(100vw - 32px));
+  width: min(940px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
 }
 .material-photo-body {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-top: 8px;
 }
+.material-col {
+  flex: none;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.material-col .col-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+.material-col .link-button {
+  align-self: flex-start;
+}
+.corner-editor {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f1f2f4;
+  touch-action: none;
+  user-select: none;
+}
+.corner-editor img {
+  position: absolute;
+  display: block;
+}
+.corner-editor svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.corner-shade {
+  fill: rgba(20, 24, 30, 0.45);
+  pointer-events: none;
+}
+.corner-outline {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+.corner-handle {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2;
+  cursor: grab;
+}
+.corner-handle:active {
+  cursor: grabbing;
+}
+.material-fields .suggest .link-button {
+  padding: 0;
+}
 .material-preview {
   flex: none;
-  width: 240px;
-  height: 240px;
+  width: 280px;
+  height: 280px;
   border-radius: 8px;
   background-size: 80px 80px;
   background-repeat: repeat;
@@ -1395,6 +1452,7 @@ p.empty.small {
 }
 .material-fields {
   flex: 1;
+  min-width: 220px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1464,4 +1522,58 @@ button.wide {
   overflow-x: auto;
   margin: 4px 0;
   white-space: pre;
+}
+
+/* Meubel van een foto */
+.dialog.furniture-photo {
+  width: min(1000px, calc(100vw - 32px));
+}
+.shot-view {
+  width: 280px;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #f1f2f4;
+}
+.shot-empty {
+  width: 280px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  background: transparent;
+}
+.shot-actions {
+  display: flex;
+  gap: 12px;
+}
+.preview-3d {
+  width: 280px;
+  height: 280px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  cursor: grab;
+}
+.size-row {
+  display: flex;
+  gap: 8px;
+}
+.size-row .field {
+  flex: 1;
+  min-width: 0;
+}
+.size-row input {
+  width: 100%;
+}
+.small-seg {
+  margin-bottom: 0;
+}
+.photo-furniture {
+  margin-bottom: 10px;
 }

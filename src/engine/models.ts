@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { t } from '../i18n';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { MeshData } from './photoModel';
 import { newId, store, type Obj } from './store';
 
 const loader = new GLTFLoader();
@@ -138,4 +139,62 @@ export async function exportGLB(root: THREE.Object3D): Promise<Blob> {
   lines.forEach((l) => l.removeFromParent());
   const result = await new GLTFExporter().parseAsync(copy, { binary: true });
   return new Blob([result as ArrayBuffer], { type: 'model/gltf-binary' });
+}
+
+/** Textuur van een plaatje (canvas), als .jpg bewaard in het .glb-bestand (kleiner dan .png). */
+function photoTexture(c: HTMLCanvasElement): THREE.Texture {
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  t.userData.mimeType = 'image/jpeg';
+  return t;
+}
+
+/**
+ * Een 3D-model van een meubel-foto: het oppervlak uit `voxelMesh`, met de
+ * voorfoto op voor-, achter-, boven- en onderkant en de zijfoto op de zijkanten.
+ */
+export function buildPhotoModel(mesh: MeshData, front: HTMLCanvasElement, side: HTMLCanvasElement | null): THREE.Group {
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.Float32BufferAttribute(mesh.positions, 3));
+  geom.setAttribute('normal', new THREE.Float32BufferAttribute(mesh.normals, 3));
+  geom.setAttribute('uv', new THREE.Float32BufferAttribute(mesh.uvs, 2));
+  geom.setIndex([...mesh.frontIndex, ...mesh.sideIndex]);
+  geom.addGroup(0, mesh.frontIndex.length, 0);
+  if (mesh.sideIndex.length) geom.addGroup(mesh.frontIndex.length, mesh.sideIndex.length, 1);
+  const frontMat = new THREE.MeshStandardMaterial({ map: photoTexture(front), roughness: 0.8 });
+  const sideMat = side ? new THREE.MeshStandardMaterial({ map: photoTexture(side), roughness: 0.8 }) : frontMat;
+  const m = new THREE.Mesh(geom, [frontMat, sideMat]);
+  m.name = 'meubel';
+  const g = new THREE.Group();
+  g.add(m);
+  return g;
+}
+
+/** Zet een zelfgemaakt model (bijv. van een foto) als .glb bij de bijlagen en maakt er een object van. */
+export async function addGeneratedModel(root: THREE.Object3D, name: string, at: { x: number; z: number; y: number }): Promise<Obj> {
+  const buf = (await new GLTFExporter().parseAsync(root, { binary: true })) as ArrayBuffer;
+  const id = newId();
+  store.addAsset(id, { name: `${name}.glb`, data: toBase64(buf) });
+  // Het model ook meteen in de cache, zodat het zonder opnieuw inlezen zichtbaar is
+  cache.set(id, await parse(buf));
+  const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
+  const w = Math.max(0.01, size.x);
+  const d = Math.max(0.01, size.z);
+  const h = Math.max(0.01, size.y);
+  return {
+    id: newId(),
+    name: store.nextName(name),
+    shape: 'box',
+    kind: 'model',
+    asset: id,
+    x: at.x - w / 2,
+    z: at.z - d / 2,
+    y: at.y,
+    w,
+    d,
+    h,
+    rot: 0,
+    color: '#c8c2b6',
+  };
 }
