@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f86f7"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#g)"/>
+  <path d="M64 760 L64 760 Q64 960 264 960 L760 960 Q960 960 960 760 L960 700 Q760 900 300 900 Q150 900 64 760 Z" fill="#000" opacity="0.12"/>
+  <!-- huis van blokken -->
+  <path d="M512 230 L780 450 L244 450 Z" fill="#ffffff"/>
+  <rect x="300" y="470" width="190" height="300" rx="14" fill="#ffffff"/>
+  <rect x="510" y="470" width="214" height="140" rx="14" fill="#ffffff" opacity="0.85"/>
+  <rect x="510" y="630" width="214" height="140" rx="14" fill="#ffffff"/>
+  <rect x="360" y="610" width="70" height="160" rx="10" fill="#1d4ed8"/>
+</svg>

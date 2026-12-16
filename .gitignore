@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+build/mcp/
+*.log
+.DS_Store
+.claude/settings.local.json
+src-tauri/target/
+src-tauri/gen/
+getekend-tijdens-test.bblok
+Thumbs.db

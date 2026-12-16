@@ -1,0 +1,128 @@
+{
+  "name": "bouwblok",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "i18n": "node scripts/check-i18n.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "mcp": "node mcp/bouwblok-mcp.mjs",
+    "mcp:bundle": "esbuild mcp/bouwblok-mcp.mjs --bundle --platform=node --format=esm --target=node20 --external:bufferutil --external:utf-8-validate --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" --outfile=build/mcp/bouwblok-mcp.mjs",
+    "app": "npm run build && npm run mcp:bundle && electron .",
+    "dist:win": "npm run build && npm run mcp:bundle && electron-builder --win",
+    "dist:mac": "npm run build && npm run mcp:bundle && electron-builder --mac",
+    "dist:linux": "npm run build && npm run mcp:bundle && electron-builder --linux"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "three-gpu-pathtracer": "0.0.28",
+    "three-mesh-bvh": "^0.10.1",
+    "ws": "^8.23.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^3.2.7"
+  },
+  "main": "electron/main.cjs",
+  "description": "Bouwblok – eenvoudig 3D-ontwerpen van huizen, voor scholieren en beginners",
+  "author": "Bouwblok",
+  "build": {
+    "appId": "nl.bouwblok.app",
+    "productName": "Bouwblok",
+    "copyright": "Bouwblok",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json",
+      "!**/node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "build/mcp",
+        "to": "mcp"
+      }
+    ],
+    "asar": true,
+    "fileAssociations": [
+      {
+        "ext": "bblok",
+        "name": "Bouwblok-ontwerp",
+        "description": "Bouwblok-ontwerp",
+        "role": "Editor",
+        "icon": "icon"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Bouwblok-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Bouwblok",
+      "installerLanguages": [
+        "nl_NL",
+        "en_US"
+      ],
+      "language": "1043"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.graphics-design",
+      "identity": null,
+      "artifactName": "Bouwblok-${version}-mac.${ext}"
+    },
+    "dmg": {
+      "title": "Bouwblok ${version}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Graphics"
+    }
+  }
+}

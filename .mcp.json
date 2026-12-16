@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bouwblok": {
+      "command": "node",
+      "args": ["mcp/bouwblok-mcp.mjs"]
+    }
+  }
+}
