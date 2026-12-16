@@ -165,6 +165,10 @@ export interface Asset {
   /** Eigen materiaal: hoeveel meter de foto in het echt beslaat. */
   size?: number;
   roughness?: number;
+  /** Eigen materiaal: diepte van het reliëf, 0 (plat) tot 1 (diep). */
+  relief?: number;
+  /** Eigen materiaal: hoog en laag omgedraaid. */
+  reliefInvert?: boolean;
 }
 
 /** Hulppunt met twee hulplijnen erdoor (langs de rode en de groene as). */
@@ -307,11 +311,19 @@ export function normalizeAssets(raw: unknown): Record<string, Asset> {
   if (!raw || typeof raw !== 'object') return out;
   for (const [id, a] of Object.entries(raw as Record<string, { name?: unknown; data?: unknown }>)) {
     if (a && typeof a.data === 'string') {
-      const r = a as { kind?: unknown; size?: unknown; roughness?: unknown };
+      const r = a as { kind?: unknown; size?: unknown; roughness?: unknown; relief?: unknown; reliefInvert?: unknown };
       out[id] = {
         name: typeof a.name === 'string' ? a.name : t('Model'),
         data: a.data,
-        ...(r.kind === 'material' ? { kind: 'material' as const, size: num(r.size, 1) > 0 ? num(r.size, 1) : 1, roughness: num(r.roughness, 0.85) } : {}),
+        ...(r.kind === 'material'
+          ? {
+              kind: 'material' as const,
+              size: num(r.size, 1) > 0 ? num(r.size, 1) : 1,
+              roughness: num(r.roughness, 0.85),
+              ...(typeof r.relief === 'number' ? { relief: Math.min(1, Math.max(0, num(r.relief))) } : {}),
+              ...(r.reliefInvert === true ? { reliefInvert: true } : {}),
+            }
+          : {}),
       };
     }
   }
@@ -548,6 +560,16 @@ export class Store {
   }
 
   /** Een eigen materiaal weghalen (objecten die het gebruiken, krijgen weer hun kleur). */
+  /** Het reliëf van een eigen materiaal aanpassen (diepte 0–1, hoog/laag omdraaien). */
+  setMaterialRelief(id: string, relief: number, invert: boolean) {
+    const a = this.state.assets[id];
+    if (!a || a.kind !== 'material') return;
+    const r = Math.min(1, Math.max(0, relief));
+    if (a.relief === r && !!a.reliefInvert === invert) return;
+    this.set({ assets: { ...this.state.assets, [id]: { ...a, relief: r, reliefInvert: invert } }, dirty: true });
+    this.save();
+  }
+
   removeAsset(id: string) {
     const { [id]: _gone, ...rest } = this.state.assets;
     void _gone;

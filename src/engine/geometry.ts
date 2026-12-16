@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { t } from '../i18n';
 import { buildFurniture } from './library';
-import { applyWorldUV, findMaterial, materialTexture } from './materials';
+import { applyWorldUV, findMaterial, materialNormalMap, materialTexture, reliefScale } from './materials';
 import { modelInstance } from './models';
 import { FACE_IDS, type FaceId, type Obj, type Opening, type RoofType } from './store';
 
@@ -533,9 +533,11 @@ export function buildObject(o: Obj, selected: boolean, holes: Hole[] = []): THRE
 
   const makeMat = (color: string, material: string | undefined) => {
     const def = findMaterial(material);
-    return new THREE.MeshStandardMaterial({
+    const m = new THREE.MeshStandardMaterial({
       color: def ? '#ffffff' : color,
       map: def ? materialTexture(def) : null,
+      // Eigen materialen van een foto krijgen reliëf; de sterkte is gedeeld en kan live veranderen
+      normalMap: def ? materialNormalMap(def) : null,
       roughness: def?.roughness ?? 0.85,
       side: flat ? THREE.DoubleSide : THREE.FrontSide,
       emissive: selected ? ACCENT : 0x000000,
@@ -544,6 +546,9 @@ export function buildObject(o: Obj, selected: boolean, holes: Hole[] = []): THRE
       polygonOffsetFactor: 1,
       polygonOffsetUnits: 1,
     });
+    // Gedeelde vector (niet kopiëren), zodat de reliëf-schuif meteen overal zichtbaar is
+    if (m.normalMap && def) m.normalScale = reliefScale(def.id);
+    return m;
   };
   const uvScale = cyl || poly ? new THREE.Vector3(o.w, 1, o.d) : undefined;
   const sidesTogether = cyl || o.shape === 'poly';

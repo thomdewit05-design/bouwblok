@@ -1330,6 +1330,19 @@ p.empty.small {
 }
 
 /* Eigen materialen */
+.own-relief {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line, #e2e0db);
+  border-radius: 8px;
+}
+.own-relief h3 {
+  margin-top: 0;
+}
+.own-relief input[type='range'],
+.material-fields input[type='range'] {
+  width: 100%;
+}
 .own-mat {
   position: relative;
 }

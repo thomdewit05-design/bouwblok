@@ -1,8 +1,8 @@
 // Venster "Eigen materiaal": van een foto (bijv. van een tegel, plank of steen)
 // een herhalend patroon maken dat je net als de vaste materialen kunt gebruiken.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { pickFile } from './engine/fileio';
-import { photoToPattern } from './engine/materials';
+import { DEFAULT_RELIEF, RELIEF_SCALE, heightToNormal, photoToPattern, reliefScale, shadeWithRelief } from './engine/materials';
 import { newId, store } from './engine/store';
 import { fmtNum, parseLengths } from './engine/units';
 import { t } from './i18n';
@@ -21,6 +21,8 @@ export function MaterialPhotoDialog({ onClose, onMade }: { onClose: () => void; 
   const [name, setName] = useState('');
   const [size, setSize] = useState('1');
   const [seamless, setSeamless] = useState(true);
+  const [relief, setRelief] = useState(DEFAULT_RELIEF);
+  const [invert, setInvert] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const choose = async () => {
@@ -45,7 +47,22 @@ export function MaterialPhotoDialog({ onClose, onMade }: { onClose: () => void; 
     return () => window.removeEventListener('keydown', key, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const pattern = useMemo(() => (img ? photoToPattern(img, seamless).toDataURL('image/jpeg', 0.88) : null), [img, seamless]);
+  const canvas = useMemo(() => (img ? photoToPattern(img, seamless) : null), [img, seamless]);
+  const pattern = useMemo(() => canvas?.toDataURL('image/jpeg', 0.88) ?? null, [canvas]);
+  // Reliëfkaart uit de foto, en een voorbeeld met licht van linksboven
+  const pixels = useMemo(() => (canvas ? canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height) : null), [canvas]);
+  const normal = useMemo(() => (pixels ? heightToNormal(pixels.data, pixels.width, invert) : null), [pixels, invert]);
+  const shaded = useMemo(() => {
+    if (!pixels || !normal) return null;
+    const c = document.createElement('canvas');
+    c.width = pixels.width;
+    c.height = pixels.height;
+    const g = c.getContext('2d')!;
+    const out = g.createImageData(c.width, c.height);
+    out.data.set(shadeWithRelief(pixels.data, normal, relief));
+    g.putImageData(out, 0, 0);
+    return c.toDataURL('image/jpeg', 0.85);
+  }, [pixels, normal, relief]);
   const meters = parseLengths(size)?.[0];
   const sizeOk = meters !== undefined && meters > 0.01 && meters < 50;
 
@@ -53,7 +70,7 @@ export function MaterialPhotoDialog({ onClose, onMade }: { onClose: () => void; 
     if (!pattern || !sizeOk) return;
     const id = `eigen-${newId()}`;
     const nm = name.trim() || t('Eigen materiaal');
-    store.addMaterialAsset(id, { name: nm, data: pattern, size: meters, roughness: 0.85 });
+    store.addMaterialAsset(id, { name: nm, data: pattern, size: meters, roughness: 0.85, relief, ...(invert ? { reliefInvert: true } : {}) });
     onMade(id, nm);
   };
 
@@ -67,7 +84,7 @@ export function MaterialPhotoDialog({ onClose, onMade }: { onClose: () => void; 
         {error && <p className="empty warn">{error}</p>}
         {pattern ? (
           <div className="material-photo-body">
-            <div className="material-preview" style={{ backgroundImage: `url(${pattern})` }} title={t('Zo ziet het eruit als het herhaald wordt')} />
+            <div className="material-preview" style={{ backgroundImage: `url(${shaded ?? pattern})` }} title={t('Zo ziet het eruit als het herhaald wordt, met licht van linksboven')} />
             <div className="material-fields">
               <label className="field">
                 <span>{t('Naam')}</span>
@@ -85,6 +102,7 @@ export function MaterialPhotoDialog({ onClose, onMade }: { onClose: () => void; 
                 <input type="checkbox" checked={seamless} onChange={(e) => setSeamless(e.target.checked)} />
                 {t('Naadloos maken (randen laten overlopen)')}
               </label>
+              <ReliefFields relief={relief} invert={invert} onRelief={setRelief} onInvert={setInvert} />
               <button className="link-button" onClick={() => void choose()}>
                 {t('Andere foto kiezen…')}
               </button>
@@ -102,6 +120,72 @@ export function MaterialPhotoDialog({ onClose, onMade }: { onClose: () => void; 
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Schuif voor de diepte van het reliëf en een vinkje om hoog en laag om te draaien. */
+export function ReliefFields({ relief, invert, onRelief, onInvert }: { relief: number; invert: boolean; onRelief: (v: number) => void; onInvert: (v: boolean) => void }) {
+  const word = relief === 0 ? t('plat') : relief < 0.35 ? t('licht') : relief < 0.7 ? t('middel') : t('diep');
+  return (
+    <>
+      <label className="field">
+        <span>{t('Reliëf (3D-diepte): {word}', { word })}</span>
+        <input type="range" min={0} max={1} step={0.05} value={relief} onChange={(e) => onRelief(Number(e.target.value))} />
+      </label>
+      <p className="muted small">{t('Bouwblok maakt uit de foto op wat hoog en laag is, zodat voegen, nerven en kieren schaduw krijgen in het 3D-beeld.')}</p>
+      <label className="check">
+        <input type="checkbox" checked={invert} onChange={(e) => onInvert(e.target.checked)} />
+        {t('Hoog en laag omdraaien (als de voegen naar voren lijken te komen)')}
+      </label>
+    </>
+  );
+}
+
+/**
+ * Reliëf van een bestaand eigen materiaal aanpassen (in het Verf-paneel).
+ * Schuiven is meteen zichtbaar in 3D; bewaren gebeurt pas als je even stopt.
+ */
+export function OwnMaterialRelief({ id }: { id: string }) {
+  const asset = useSyncExternalStore(store.subscribe, () => store.getState().assets[id]);
+  const [relief, setRelief] = useState(asset?.relief ?? 0);
+  const [invert, setInvert] = useState(!!asset?.reliefInvert);
+  const pending = useRef<{ timer: number; run: () => void } | null>(null);
+
+  const flush = () => {
+    if (!pending.current) return;
+    window.clearTimeout(pending.current.timer);
+    const run = pending.current.run;
+    pending.current = null;
+    run();
+  };
+
+  useEffect(() => {
+    setRelief(asset?.relief ?? 0);
+    setInvert(!!asset?.reliefInvert);
+    return flush;
+  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!asset) return null;
+  return (
+    <div className="own-relief">
+      <h3>{t('Reliëf van "{name}"', { name: asset.name })}</h3>
+      <ReliefFields
+        relief={relief}
+        invert={invert}
+        onRelief={(v) => {
+          setRelief(v);
+          reliefScale(id).setScalar(v * RELIEF_SCALE);
+          if (pending.current) window.clearTimeout(pending.current.timer);
+          const run = () => store.setMaterialRelief(id, v, invert);
+          pending.current = { run, timer: window.setTimeout(() => flush(), 400) };
+        }}
+        onInvert={(v) => {
+          flush();
+          setInvert(v);
+          store.setMaterialRelief(id, relief, v);
+        }}
+      />
     </div>
   );
 }

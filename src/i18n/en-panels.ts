@@ -330,6 +330,15 @@ const en: Record<string, string> = {
   "Eenmalig: zet de koppeling in de Claude-app. Dat kan Bouwblok voor je doen:": "Once: set up the connection in the Claude app. Bouwblok can do that for you:",
   "Automatisch instellen in de Claude-app": "Set up automatically in the Claude app",
   "Liever zelf? Open in de Claude-app Instellingen → Ontwikkelaar → Config bewerken en voeg dit toe:": "Prefer to do it yourself? In the Claude app, open Settings → Developer → Edit config and add this:",
+  "Zo ziet het eruit als het herhaald wordt, met licht van linksboven": "This is how it looks when repeated, lit from the top left",
+  "plat": "flat",
+  "licht": "light",
+  "middel": "medium",
+  "diep": "deep",
+  "Reliëf (3D-diepte): {word}": "Relief (3D depth): {word}",
+  "Bouwblok maakt uit de foto op wat hoog en laag is, zodat voegen, nerven en kieren schaduw krijgen in het 3D-beeld.": "Bouwblok works out from the photo what is high and low, so joints, grain and gaps cast shadows in the 3D view.",
+  "Hoog en laag omdraaien (als de voegen naar voren lijken te komen)": "Swap high and low (if the joints seem to stick out)",
+  "Reliëf van \"{name}\"": "Relief of \"{name}\"",
 };
 
 export default en;

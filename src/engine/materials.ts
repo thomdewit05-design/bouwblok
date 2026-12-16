@@ -15,6 +15,10 @@ export interface MaterialDef {
   base: string;
   roughness: number;
   draw: (g: CanvasRenderingContext2D, S: number, rnd: () => number) => void;
+  /** Eigen materialen: hoe diep het reliëf is (0 = plat, 1 = diep). */
+  relief?: number;
+  /** Eigen materialen: hoog en laag omgedraaid (lichte delen liggen dan dieper). */
+  reliefInvert?: boolean;
 }
 
 const S = 512; // pixels per patroon
@@ -270,6 +274,8 @@ export interface CustomMaterialAsset {
   kind?: 'material' | 'model';
   size?: number;
   roughness?: number;
+  relief?: number;
+  reliefInvert?: boolean;
 }
 
 const custom = new Map<string, MaterialDef>();
@@ -291,7 +297,20 @@ export function syncCustomMaterials(assets: Record<string, CustomMaterialAsset>)
     if (a.kind !== 'material') continue;
     ids.add(id);
     const old = custom.get(id);
-    if (old && images.get(id)?.src === a.data && old.size === (a.size ?? 1) && old.name === a.name) continue;
+    const relief = clampRelief(a.relief);
+    const invert = !!a.reliefInvert;
+    if (old && images.get(id)?.src === a.data && old.size === (a.size ?? 1) && old.name === a.name) {
+      // Alleen het reliëf veranderd: bijwerken zonder alles opnieuw te maken
+      if (old.relief !== relief || old.reliefInvert !== invert) {
+        const flipped = old.reliefInvert !== invert;
+        old.relief = relief;
+        old.reliefInvert = invert;
+        reliefScale(id).setScalar(relief * RELIEF_SCALE);
+        if (flipped) refreshNormal(id);
+      }
+      continue;
+    }
+    reliefScale(id).setScalar(relief * RELIEF_SCALE);
     let img = images.get(id);
     if (!img || img.src !== a.data) {
       img = new Image();
@@ -304,6 +323,7 @@ export function syncCustomMaterials(assets: Record<string, CustomMaterialAsset>)
           const tex = textures.get(id);
           if (tex) tex.needsUpdate = true;
           thumbs.delete(id);
+          refreshNormal(id);
         }
         onReady?.();
       };
@@ -318,6 +338,8 @@ export function syncCustomMaterials(assets: Record<string, CustomMaterialAsset>)
       size: a.size && a.size > 0 ? a.size : 1,
       base: '#b8b2a6',
       roughness: a.roughness ?? 0.85,
+      relief,
+      reliefInvert: invert,
       draw: (g, s) => {
         if (im.complete && im.naturalWidth) g.drawImage(im, 0, 0, s, s);
         else {
@@ -330,13 +352,173 @@ export function syncCustomMaterials(assets: Record<string, CustomMaterialAsset>)
     thumbs.delete(id);
     textures.get(id)?.dispose();
     textures.delete(id);
+    normalCanvases.delete(id);
+    normalTextures.get(id)?.dispose();
+    normalTextures.delete(id);
   }
   for (const id of [...custom.keys()])
     if (!ids.has(id)) {
       custom.delete(id);
       canvases.delete(id);
       thumbs.delete(id);
+      normalCanvases.delete(id);
+      reliefScales.delete(id);
     }
+}
+
+// ------------------------------------------------------------------ reliëf (3D-structuur)
+
+/** Hoe sterk reliëf 1 ("diep") is in het 3D-beeld. */
+export const RELIEF_SCALE = 3;
+/** Standaard reliëf voor een nieuw eigen materiaal. */
+export const DEFAULT_RELIEF = 0.5;
+
+export function clampRelief(v: unknown): number {
+  return typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0;
+}
+
+/** Vervaging met een vierkant venster, herhalend over de randen (het patroon loopt door). */
+function boxBlur(src: Float32Array, size: number, r: number): Float32Array<ArrayBuffer> {
+  const tmp = new Float32Array(src.length);
+  const out = new Float32Array(src.length);
+  const n = 2 * r + 1;
+  const wrap = (v: number) => ((v % size) + size) % size;
+  for (let y = 0; y < size; y++) {
+    const row = y * size;
+    let sum = 0;
+    for (let k = -r; k <= r; k++) sum += src[row + wrap(k)];
+    for (let x = 0; x < size; x++) {
+      tmp[row + x] = sum / n;
+      sum += src[row + wrap(x + r + 1)] - src[row + wrap(x - r)];
+    }
+  }
+  for (let x = 0; x < size; x++) {
+    let sum = 0;
+    for (let k = -r; k <= r; k++) sum += tmp[wrap(k) * size + x];
+    for (let y = 0; y < size; y++) {
+      out[y * size + x] = sum / n;
+      sum += tmp[wrap(y + r + 1) * size + x] - tmp[wrap(y - r) * size + x];
+    }
+  }
+  return out;
+}
+
+/**
+ * Maakt van een foto (RGBA-pixels, vierkant) een reliëfkaart ("normal map").
+ * Donkere delen (voegen, nerven, kieren) worden laagtes, lichte delen hoogtes;
+ * met `invert` andersom. Grote licht/donker-verschillen van de belichting
+ * van de foto worden eerst weggefilterd, zodat alleen de fijne structuur telt.
+ */
+export function heightToNormal(rgba: Uint8ClampedArray, size: number, invert: boolean): Uint8ClampedArray {
+  const count = size * size;
+  const lum = new Float32Array(count);
+  for (let i = 0; i < count; i++) lum[i] = (0.299 * rgba[i * 4] + 0.587 * rgba[i * 4 + 1] + 0.114 * rgba[i * 4 + 2]) / 255;
+  const r = Math.max(2, Math.round(size / 20));
+  const broad = boxBlur(boxBlur(lum, size, r), size, r);
+  let h: Float32Array = new Float32Array(count);
+  for (let i = 0; i < count; i++) h[i] = (lum[i] - broad[i]) * (invert ? -1 : 1);
+  h = boxBlur(h, size, 1);
+  let sq = 0;
+  for (let i = 0; i < count; i++) sq += h[i] * h[i];
+  const std = Math.sqrt(sq / count) || 1;
+  const K = (0.12 * size) / 512 / std;
+  const out = new Uint8ClampedArray(count * 4);
+  const at = (x: number, y: number) => h[(((y + size) % size) * size) + ((x + size) % size)];
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      // Sobel: helling naar rechts (dx) en naar beneden in het plaatje (dy)
+      const dx = at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1);
+      const dy = at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1);
+      // Textuur-v loopt omhoog, het plaatje omlaag: daarom +dy
+      let nx = -dx * K;
+      let ny = dy * K;
+      let nz = 1;
+      const len = Math.hypot(nx, ny, nz);
+      nx /= len;
+      ny /= len;
+      nz /= len;
+      const i = (y * size + x) * 4;
+      out[i] = Math.round((nx * 0.5 + 0.5) * 255);
+      out[i + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+      out[i + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+      out[i + 3] = 255;
+    }
+  return out;
+}
+
+/**
+ * Laat zien hoe het materiaal eruitziet met licht van linksboven:
+ * de kleur van de foto, met schaduw en licht uit de reliëfkaart.
+ */
+export function shadeWithRelief(rgba: Uint8ClampedArray, normal: Uint8ClampedArray, relief: number): Uint8ClampedArray {
+  const s = relief * RELIEF_SCALE;
+  const L = new THREE.Vector3(-0.6, 0.6, 0.55).normalize();
+  const flat = 0.35 + 0.65 * L.z;
+  const out = new Uint8ClampedArray(rgba.length);
+  for (let i = 0; i < rgba.length; i += 4) {
+    const nx = (normal[i] / 255 - 0.5) * 2 * s;
+    const ny = (normal[i + 1] / 255 - 0.5) * 2 * s;
+    const nz = (normal[i + 2] / 255 - 0.5) * 2;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    const ndl = Math.max(0, (nx * L.x + ny * L.y + nz * L.z) / len);
+    const f = (0.35 + 0.65 * ndl) / flat;
+    out[i] = rgba[i] * f;
+    out[i + 1] = rgba[i + 1] * f;
+    out[i + 2] = rgba[i + 2] * f;
+    out[i + 3] = 255;
+  }
+  return out;
+}
+
+const normalCanvases = new Map<string, HTMLCanvasElement>();
+const normalTextures = new Map<string, THREE.Texture>();
+const reliefScales = new Map<string, THREE.Vector2>();
+
+/** Hoe sterk het reliëf van een materiaal getoond wordt (gedeeld, zodat schuiven meteen zichtbaar is). */
+export function reliefScale(id: string): THREE.Vector2 {
+  let v = reliefScales.get(id);
+  if (!v) {
+    v = new THREE.Vector2(0, 0);
+    reliefScales.set(id, v);
+  }
+  return v;
+}
+
+function drawNormal(m: MaterialDef, c: HTMLCanvasElement) {
+  const color = canvasFor(m).getContext('2d')!.getImageData(0, 0, S, S);
+  const g = c.getContext('2d')!;
+  const img = g.createImageData(S, S);
+  img.data.set(heightToNormal(color.data, S, !!m.reliefInvert));
+  g.putImageData(img, 0, 0);
+}
+
+function refreshNormal(id: string) {
+  const m = custom.get(id);
+  const c = normalCanvases.get(id);
+  if (!m || !c) return;
+  drawNormal(m, c);
+  const tex = normalTextures.get(id);
+  if (tex) tex.needsUpdate = true;
+}
+
+/** De reliëfkaart van een eigen materiaal (null bij de vaste materialen). */
+export function materialNormalMap(m: MaterialDef): THREE.Texture | null {
+  if (m.group !== 'Eigen') return null;
+  let t = normalTextures.get(m.id);
+  if (!t) {
+    let c = normalCanvases.get(m.id);
+    if (!c) {
+      c = document.createElement('canvas');
+      c.width = c.height = S;
+      drawNormal(m, c);
+      normalCanvases.set(m.id, c);
+    }
+    t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 8;
+    normalTextures.set(m.id, t);
+  }
+  return t;
 }
 
 /** Alle materialen: de vaste en de eigen. */

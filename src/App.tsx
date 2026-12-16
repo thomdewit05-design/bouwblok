@@ -6,7 +6,7 @@ import { restoreLink } from './engine/claudeLink';
 import type { ExampleProject } from './engine/examples';
 import { FURNITURE, FURNITURE_GROUPS, findFurniture } from './engine/library';
 import { MATERIAL_GROUPS, allMaterials, findMaterial, materialThumb } from './engine/materials';
-import { MaterialPhotoDialog } from './MaterialPhoto';
+import { MaterialPhotoDialog, OwnMaterialRelief } from './MaterialPhoto';
 import { importModel } from './engine/models';
 import { Tour, tourDone } from './Tour';
 import { Menu } from './Menu';
@@ -1113,6 +1113,7 @@ function PaintPanel() {
               <span>{t('Van een foto…')}</span>
             </button>
           </div>
+          {own.some((m) => m.id === s.paintMaterial) && <OwnMaterialRelief key={s.paintMaterial!} id={s.paintMaterial!} />}
         </div>
         {MATERIAL_GROUPS.map((g) => (
           <div key={g} className="matgroup">
