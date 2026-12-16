@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampRelief, heightToNormal, shadeWithRelief } from '../src/engine/materials';
+import { clampRelief, heightToNormal, reliefSurface, shadeWithRelief } from '../src/engine/materials';
 import { normalizeAssets } from '../src/engine/store';
 
 const N = 64;
@@ -72,5 +72,35 @@ describe('reliëf uit een foto', () => {
     expect(a.b.relief).toBeUndefined();
     expect(clampRelief(undefined)).toBe(0);
     expect(clampRelief(-1)).toBe(0);
+  });
+
+  it('de voeg is donkerder (minder omgevingslicht) en matter dan de steen', () => {
+    const o = reliefSurface(groove(32), N, false, 1);
+    const ao = (x: number) => o[(10 * N + x) * 4];
+    const rough = (x: number) => o[(10 * N + x) * 4 + 1];
+    expect(ao(32)).toBeLessThan(200);
+    expect(ao(10)).toBeGreaterThan(245);
+    expect(rough(32)).toBe(255);
+    expect(rough(10)).toBeLessThan(rough(32));
+  });
+
+  it('zonder reliëf geen schaduw of glansverschil, en een egale foto blijft egaal', () => {
+    const o = reliefSurface(groove(32), N, false, 0);
+    for (let i = 0; i < o.length; i += 4) {
+      expect(o[i]).toBe(255);
+      expect(o[i + 1]).toBe(255);
+    }
+    // Een egale foto: overal even veel licht en even veel glans
+    const flat = reliefSurface(new Uint8ClampedArray(N * N * 4).fill(150), N, false, 1);
+    for (let i = 0; i < flat.length; i += 4) {
+      expect(flat[i]).toBeGreaterThan(250);
+      expect(flat[i + 1]).toBe(flat[1]);
+    }
+  });
+
+  it('omgedraaid: de lichte voeg ligt diep', () => {
+    const light = groove(32).map((v, i) => (i % 4 === 3 ? 255 : 240 - v));
+    const o = reliefSurface(light, N, true, 1);
+    expect(o[(10 * N + 32) * 4]).toBeLessThan(o[(10 * N + 10) * 4]);
   });
 });

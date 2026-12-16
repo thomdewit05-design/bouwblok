@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { t } from '../i18n';
 import { buildFurniture } from './library';
-import { applyWorldUV, findMaterial, materialNormalMap, materialTexture, reliefScale } from './materials';
+import { applyWorldUV, findMaterial, materialNormalMap,
+  materialSurfaceMap, materialTexture, reliefScale } from './materials';
 import { modelInstance } from './models';
 import { FACE_IDS, type FaceId, type Obj, type Opening, type RoofType } from './store';
 
@@ -538,6 +539,9 @@ export function buildObject(o: Obj, selected: boolean, holes: Hole[] = []): THRE
       map: def ? materialTexture(def) : null,
       // Eigen materialen van een foto krijgen reliëf; de sterkte is gedeeld en kan live veranderen
       normalMap: def ? materialNormalMap(def) : null,
+      // Glans en schaduw per plek (voegen mat en donkerder)
+      aoMap: def ? materialSurfaceMap(def) : null,
+      roughnessMap: def ? materialSurfaceMap(def) : null,
       roughness: def?.roughness ?? 0.85,
       side: flat ? THREE.DoubleSide : THREE.FrontSide,
       emissive: selected ? ACCENT : 0x000000,

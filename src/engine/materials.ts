@@ -307,6 +307,7 @@ export function syncCustomMaterials(assets: Record<string, CustomMaterialAsset>)
         old.reliefInvert = invert;
         reliefScale(id).setScalar(relief * RELIEF_SCALE);
         if (flipped) refreshNormal(id);
+        else refreshSurface(id);
       }
       continue;
     }
@@ -355,6 +356,9 @@ export function syncCustomMaterials(assets: Record<string, CustomMaterialAsset>)
     normalCanvases.delete(id);
     normalTextures.get(id)?.dispose();
     normalTextures.delete(id);
+    surfaceCanvases.delete(id);
+    surfaceTextures.get(id)?.dispose();
+    surfaceTextures.delete(id);
   }
   for (const id of [...custom.keys()])
     if (!ids.has(id)) {
@@ -363,6 +367,7 @@ export function syncCustomMaterials(assets: Record<string, CustomMaterialAsset>)
       thumbs.delete(id);
       normalCanvases.delete(id);
       reliefScales.delete(id);
+      surfaceCanvases.delete(id);
     }
 }
 
@@ -675,6 +680,36 @@ export function heightToNormal(rgba: Uint8ClampedArray, size: number, invert: bo
 }
 
 /**
+ * Glans en schaduw per plek ("ORM"-kaart): rood = hoeveel omgevingslicht er
+ * komt (laag in voegen en kieren), groen = ruwheid (voegen mat, de vlakke
+ * bovenkant iets glanzender). Hoe sterker het reliëf, hoe sterker beide.
+ */
+export function reliefSurface(rgba: Uint8ClampedArray, size: number, invert: boolean, relief: number): Uint8ClampedArray {
+  const count = size * size;
+  let h: Float32Array = detail(rgba, size);
+  if (invert) for (let i = 0; i < count; i++) h[i] = -h[i];
+  h = boxBlur(h, size, 1);
+  let sq = 0;
+  for (let i = 0; i < count; i++) sq += h[i] * h[i];
+  const std = Math.sqrt(sq / count) || 1;
+  // Hoe diep ligt een plek onder zijn omgeving? Dat bepaalt hoeveel licht er komt.
+  const around = boxBlur(boxBlur(h, size, Math.max(2, Math.round(size / 48))), size, Math.max(2, Math.round(size / 48)));
+  const out = new Uint8ClampedArray(count * 4);
+  const r = Math.min(1, Math.max(0, relief));
+  for (let i = 0; i < count; i++) {
+    const hn = h[i] / std;
+    const cavity = Math.min(1, Math.max(0, (around[i] - h[i]) / std / 2));
+    const ao = 1 - r * 0.75 * cavity;
+    const rough = 1 - r * 0.3 * (1 - Math.min(1, Math.max(0, -hn)));
+    out[i * 4] = Math.round(ao * 255);
+    out[i * 4 + 1] = Math.round(rough * 255);
+    out[i * 4 + 2] = 0;
+    out[i * 4 + 3] = 255;
+  }
+  return out;
+}
+
+/**
  * Laat zien hoe het materiaal eruitziet met licht van linksboven:
  * de kleur van de foto, met schaduw en licht uit de reliëfkaart.
  */
@@ -723,10 +758,52 @@ function drawNormal(m: MaterialDef, c: HTMLCanvasElement) {
 function refreshNormal(id: string) {
   const m = custom.get(id);
   const c = normalCanvases.get(id);
+  if (m && c) {
+    drawNormal(m, c);
+    const tex = normalTextures.get(id);
+    if (tex) tex.needsUpdate = true;
+  }
+  refreshSurface(id);
+}
+
+const surfaceCanvases = new Map<string, HTMLCanvasElement>();
+const surfaceTextures = new Map<string, THREE.Texture>();
+
+function drawSurface(m: MaterialDef, c: HTMLCanvasElement) {
+  const color = canvasFor(m).getContext('2d')!.getImageData(0, 0, S, S);
+  const g = c.getContext('2d')!;
+  const img = g.createImageData(S, S);
+  img.data.set(reliefSurface(color.data, S, !!m.reliefInvert, m.relief ?? DEFAULT_RELIEF));
+  g.putImageData(img, 0, 0);
+}
+
+function refreshSurface(id: string) {
+  const m = custom.get(id);
+  const c = surfaceCanvases.get(id);
   if (!m || !c) return;
-  drawNormal(m, c);
-  const tex = normalTextures.get(id);
+  drawSurface(m, c);
+  const tex = surfaceTextures.get(id);
   if (tex) tex.needsUpdate = true;
+}
+
+/** Glans en schaduw per plek van een eigen materiaal (rood = schaduw, groen = ruwheid). */
+export function materialSurfaceMap(m: MaterialDef): THREE.Texture | null {
+  if (m.group !== 'Eigen') return null;
+  let t = surfaceTextures.get(m.id);
+  if (!t) {
+    let c = surfaceCanvases.get(m.id);
+    if (!c) {
+      c = document.createElement('canvas');
+      c.width = c.height = S;
+      drawSurface(m, c);
+      surfaceCanvases.set(m.id, c);
+    }
+    t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.NoColorSpace;
+    surfaceTextures.set(m.id, t);
+  }
+  return t;
 }
 
 /** De reliëfkaart van een eigen materiaal (null bij de vaste materialen). */

@@ -377,6 +377,9 @@ const en: Record<string, string> = {
   "Bezig…": "Working…",
   "Meubel plaatsen": "Place furniture",
   "Schaduw op de vloer weghalen": "Remove shadow on the floor",
+  "Blokje in 3D": "Block in 3D",
+  "Plat herhaald": "Flat, repeated",
+  "Sleep om het blokje te draaien. De lamp beweegt vanzelf.": "Drag to turn the block. The lamp moves by itself.",
 };
 
 export default en;

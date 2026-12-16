@@ -13,10 +13,12 @@ import {
   photoPixels,
   photoToPattern,
   reliefScale,
+  reliefSurface,
   shadeWithRelief,
   type PhotoPixels,
   type Pt,
 } from './engine/materials';
+import { MaterialPreview3D } from './MaterialPreview3D';
 import { newId, store } from './engine/store';
 import { fmtNum, parseLengths } from './engine/units';
 import { t } from './i18n';
@@ -174,6 +176,9 @@ export function MaterialPhotoDialog({ onClose, onMade }: { onClose: () => void; 
     g.putImageData(out, 0, 0);
     return c.toDataURL('image/jpeg', 0.85);
   }, [pixels, normal, relief]);
+  // Glans en schaduw per plek, voor het 3D-voorbeeld
+  const surface = useMemo(() => (pixels ? reliefSurface(pixels.data, pixels.width, invert, relief) : null), [pixels, invert, relief]);
+  const [view3d, setView3d] = useState(true);
   const meters = parseLengths(size)?.[0];
   const sizeOk = meters !== undefined && meters > 0.01 && meters < 50;
 
@@ -207,7 +212,19 @@ export function MaterialPhotoDialog({ onClose, onMade }: { onClose: () => void; 
             </div>
             <div className="material-col">
               <span className="col-title">{t('2. Zo wordt het')}</span>
-              <div className="material-preview" style={{ backgroundImage: `url(${shaded ?? pattern})` }} title={t('Zo ziet het eruit als het herhaald wordt, met licht van linksboven')} />
+              {view3d && canvas && normal && surface ? (
+                <MaterialPreview3D pattern={canvas} normal={normal} surface={surface} relief={relief} />
+              ) : (
+                <div className="material-preview" style={{ backgroundImage: `url(${shaded ?? pattern})` }} title={t('Zo ziet het eruit als het herhaald wordt, met licht van linksboven')} />
+              )}
+              <div className="seg small-seg">
+                <button className={view3d ? 'sel' : ''} onClick={() => setView3d(true)}>
+                  {t('Blokje in 3D')}
+                </button>
+                <button className={!view3d ? 'sel' : ''} onClick={() => setView3d(false)}>
+                  {t('Plat herhaald')}
+                </button>
+              </div>
               <label className="check">
                 <input type="checkbox" checked={seamless} onChange={(e) => setSeamless(e.target.checked)} />
                 {t('Naadloos maken (randen laten overlopen)')}
