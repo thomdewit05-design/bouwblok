@@ -37,7 +37,7 @@ export const Sparks: React.FC<{frame: number; origin: (seed: number) => V3; dir:
 ({frame, origin, dir, spread = 0.5, speed = 7, rate = 10, life = 16, seed = 0, size = 0.014, gravity = 9, burstAt, burst: bang = 0}) => {
   const max = Math.ceil(24 * life) + bang;
   const mesh = useMemo(() => {
-    const m = new THREE.InstancedMesh(once('sparkGeo', () => new THREE.BoxGeometry(1, 1, 1)), new THREE.MeshBasicMaterial({color: '#fff'}), max);
+    const m = new THREE.InstancedMesh(once('sparkGeo', () => new THREE.SphereGeometry(1, 8, 6)), new THREE.MeshBasicMaterial({color: '#fff'}), max);
     m.setColorAt(0, new THREE.Color()); m.frustumCulled = false; return m;
   }, [max]);
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), C = new THREE.Color();
@@ -53,7 +53,7 @@ export const Sparks: React.FC<{frame: number; origin: (seed: number) => V3; dir:
       v.y -= gravity * age;
       const f = 1 - age / lf;
       Q.setFromUnitVectors(X, v.clone().normalize());
-      M.compose(p, Q, new THREE.Vector3(Math.max(size * 2, v.length() * 0.028 * (0.4 + f)), size * (0.5 + f * 0.7), size * (0.5 + f * 0.7)));
+      M.compose(p, Q, new THREE.Vector3(Math.max(size, v.length() * 0.017 * (0.4 + f)), size * (0.2 + f * 0.28), size * (0.2 + f * 0.28)));
       mesh.setMatrixAt(k, M); mesh.setColorAt(k, C.setRGB(7 * f + 2, 3.6 * f * f + 0.5, 1.1 * f * f * f)); k++;
     }
   }
