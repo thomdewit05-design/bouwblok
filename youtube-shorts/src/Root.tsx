@@ -1,0 +1,15 @@
+import React from 'react';
+import {Composition, continueRender, delayRender, staticFile} from 'remotion';
+import {EngineOil} from '../videos/engine-oil';
+import engineOil from '../videos/engine-oil/timing.json';
+import {FONT} from './shared/Subtitles';
+
+const wait = delayRender('Lettertype laden');
+new FontFace(FONT, `url(${staticFile('fonts/anton.woff2')})`).load().then((f) => { document.fonts.add(f); continueRender(wait); });
+
+// Nieuwe video? Voeg hier één regel toe: naam, component en tijden.
+const VIDEOS = [{id: 'engine-oil', component: EngineOil, timing: engineOil}];
+
+export const Root: React.FC = () => (
+  <>{VIDEOS.map((v) => <Composition key={v.id} id={v.id} component={v.component} width={1080} height={1920} fps={v.timing.fps} durationInFrames={v.timing.totalFrames} />)}</>
+);

@@ -1,0 +1,380 @@
+{
+ "fps": 30,
+ "totalFrames": 783,
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "frames": 130,
+   "voiceStart": 0,
+   "voiceEnd": 4.03875,
+   "words": [
+    {
+     "text": "This",
+     "start": 0,
+     "end": 0.19
+    },
+    {
+     "text": "engine",
+     "start": 0.19,
+     "end": 0.61
+    },
+    {
+     "text": "just",
+     "start": 0.61,
+     "end": 0.95
+    },
+    {
+     "text": "died.",
+     "start": 0.95,
+     "end": 1.79
+    },
+    {
+     "text": "And",
+     "start": 1.79,
+     "end": 1.945
+    },
+    {
+     "text": "a",
+     "start": 1.945,
+     "end": 2.03
+    },
+    {
+     "text": "cheap",
+     "start": 2.03,
+     "end": 2.255
+    },
+    {
+     "text": "oil",
+     "start": 2.255,
+     "end": 2.57
+    },
+    {
+     "text": "change",
+     "start": 2.57,
+     "end": 3.15
+    },
+    {
+     "text": "would've",
+     "start": 3.15,
+     "end": 3.445
+    },
+    {
+     "text": "saved",
+     "start": 3.445,
+     "end": 3.87
+    },
+    {
+     "text": "it.",
+     "start": 3.87,
+     "end": 4.039
+    }
+   ]
+  },
+  {
+   "id": "fresh",
+   "from": 130,
+   "frames": 176,
+   "voiceStart": 4.883333333333333,
+   "voiceEnd": 9.637708333333332,
+   "words": [
+    {
+     "text": "Fresh",
+     "start": 4.883,
+     "end": 5.108
+    },
+    {
+     "text": "oil",
+     "start": 5.108,
+     "end": 5.413
+    },
+    {
+     "text": "keeps",
+     "start": 5.413,
+     "end": 5.753
+    },
+    {
+     "text": "a",
+     "start": 5.753,
+     "end": 5.973
+    },
+    {
+     "text": "thin",
+     "start": 5.973,
+     "end": 6.253
+    },
+    {
+     "text": "film",
+     "start": 6.253,
+     "end": 6.593
+    },
+    {
+     "text": "between",
+     "start": 6.593,
+     "end": 7.073
+    },
+    {
+     "text": "the",
+     "start": 7.073,
+     "end": 7.253
+    },
+    {
+     "text": "metal",
+     "start": 7.253,
+     "end": 7.478
+    },
+    {
+     "text": "parts,",
+     "start": 7.478,
+     "end": 8.323
+    },
+    {
+     "text": "so",
+     "start": 8.323,
+     "end": 8.493
+    },
+    {
+     "text": "they",
+     "start": 8.493,
+     "end": 8.683
+    },
+    {
+     "text": "barely",
+     "start": 8.683,
+     "end": 8.943
+    },
+    {
+     "text": "touch.",
+     "start": 8.943,
+     "end": 9.638
+    }
+   ]
+  },
+  {
+   "id": "aging",
+   "from": 306,
+   "frames": 133,
+   "voiceStart": 10.399999999999999,
+   "voiceEnd": 14.020166666666665,
+   "words": [
+    {
+     "text": "Skip",
+     "start": 10.4,
+     "end": 10.69
+    },
+    {
+     "text": "one",
+     "start": 10.69,
+     "end": 10.99
+    },
+    {
+     "text": "change,",
+     "start": 10.99,
+     "end": 11.68
+    },
+    {
+     "text": "and",
+     "start": 11.68,
+     "end": 11.835
+    },
+    {
+     "text": "it",
+     "start": 11.835,
+     "end": 11.955
+    },
+    {
+     "text": "gets",
+     "start": 11.955,
+     "end": 12.145
+    },
+    {
+     "text": "dark,",
+     "start": 12.145,
+     "end": 12.87
+    },
+    {
+     "text": "dirty",
+     "start": 12.87,
+     "end": 13.11
+    },
+    {
+     "text": "and",
+     "start": 13.11,
+     "end": 13.47
+    },
+    {
+     "text": "thick.",
+     "start": 13.47,
+     "end": 14.02
+    }
+   ]
+  },
+  {
+   "id": "sludge",
+   "from": 439,
+   "frames": 146,
+   "voiceStart": 14.833333333333332,
+   "voiceEnd": 18.914458333333332,
+   "words": [
+    {
+     "text": "Keep",
+     "start": 14.833,
+     "end": 15.023
+    },
+    {
+     "text": "skipping,",
+     "start": 15.023,
+     "end": 15.763
+    },
+    {
+     "text": "and",
+     "start": 15.763,
+     "end": 15.918
+    },
+    {
+     "text": "it",
+     "start": 15.918,
+     "end": 16.038
+    },
+    {
+     "text": "turns",
+     "start": 16.038,
+     "end": 16.263
+    },
+    {
+     "text": "into",
+     "start": 16.263,
+     "end": 16.483
+    },
+    {
+     "text": "sludge",
+     "start": 16.483,
+     "end": 17.103
+    },
+    {
+     "text": "that",
+     "start": 17.103,
+     "end": 17.293
+    },
+    {
+     "text": "blocks",
+     "start": 17.293,
+     "end": 17.553
+    },
+    {
+     "text": "the",
+     "start": 17.553,
+     "end": 17.903
+    },
+    {
+     "text": "oil",
+     "start": 17.903,
+     "end": 18.103
+    },
+    {
+     "text": "channels.",
+     "start": 18.103,
+     "end": 18.914
+    }
+   ]
+  },
+  {
+   "id": "grind",
+   "from": 585,
+   "frames": 129,
+   "voiceStart": 19.7,
+   "voiceEnd": 23.207833333333333,
+   "words": [
+    {
+     "text": "Now",
+     "start": 19.7,
+     "end": 19.95
+    },
+    {
+     "text": "metal",
+     "start": 19.95,
+     "end": 20.33
+    },
+    {
+     "text": "grinds",
+     "start": 20.33,
+     "end": 20.89
+    },
+    {
+     "text": "on",
+     "start": 20.89,
+     "end": 21.01
+    },
+    {
+     "text": "metal.",
+     "start": 21.01,
+     "end": 21.69
+    },
+    {
+     "text": "It",
+     "start": 21.69,
+     "end": 21.83
+    },
+    {
+     "text": "heats",
+     "start": 21.83,
+     "end": 22.07
+    },
+    {
+     "text": "up,",
+     "start": 22.07,
+     "end": 22.48
+    },
+    {
+     "text": "and",
+     "start": 22.48,
+     "end": 22.71
+    },
+    {
+     "text": "then...",
+     "start": 22.71,
+     "end": 23.208
+    }
+   ]
+  },
+  {
+   "id": "seize",
+   "from": 714,
+   "frames": 69,
+   "voiceStart": 24.42,
+   "voiceEnd": 26.029000000000003,
+   "words": [
+    {
+     "text": "...it",
+     "start": 24.42,
+     "end": 24.55
+    },
+    {
+     "text": "locks",
+     "start": 24.55,
+     "end": 24.79
+    },
+    {
+     "text": "up.",
+     "start": 24.79,
+     "end": 25.32
+    },
+    {
+     "text": "And",
+     "start": 25.32,
+     "end": 25.475
+    },
+    {
+     "text": "that's",
+     "start": 25.475,
+     "end": 25.81
+    },
+    {
+     "text": "why...",
+     "start": 25.81,
+     "end": 25.965
+    }
+   ]
+  }
+ ]
+}

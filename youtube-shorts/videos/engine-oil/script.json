@@ -1,0 +1,46 @@
+{
+  "titel": "What if you never changed your engine oil?",
+  "beschrijving": "What really happens inside your engine when you skip oil changes. #cars #engine #whatif",
+  "vastgezetteReactie": "What should we destroy next: brakes, coolant or tires?",
+  "stem": {"naam": "am_michael", "nummer": 16, "snelheid": 0.87},
+  "scenes": [
+    {
+      "id": "hook", "stilstaandBeeld": 0.35,
+      "gesproken": "This engine just died. And a cheap oil change would've saved it.",
+      "tekstInBeeld": "0 OIL CHANGES",
+      "stilteVoor": 0.0, "stilteNa": 0.3,
+      "geluid": ["motor-loopt-vast", "klap-zacht", "sissen"]
+    },
+    {
+      "id": "fresh", "stilstaandBeeld": 0.44,
+      "gesproken": "Fresh oil keeps a thin film between the metal parts, so they barely touch.",
+      "stilteVoor": 0.55, "stilteNa": 0.55,
+      "geluid": ["terugspoelen", "motor-soepel", "olie"]
+    },
+    {
+      "id": "aging", "stilstaandBeeld": 0.6,
+      "gesproken": "Skip one change, and it gets dark, dirty and thick.",
+      "stilteVoor": 0.2, "stilteNa": 0.6,
+      "geluid": ["motor-ruwer", "olie"]
+    },
+    {
+      "id": "sludge", "stilstaandBeeld": 0.62,
+      "gesproken": "Keep skipping, and it turns into sludge that blocks the oil channels.",
+      "stilteVoor": 0.2, "stilteNa": 0.6,
+      "geluid": ["motor-gedempt", "borrelen"]
+    },
+    {
+      "id": "grind", "stilstaandBeeld": 0.24,
+      "gesproken": "Now metal grinds on metal. It heats up, and then...",
+      "stilteVoor": 0.2, "stilteNa": 0.6,
+      "geluid": ["motor-kapot", "schuren", "vonken"]
+    },
+    {
+      "id": "seize", "stilstaandBeeld": 0.11,
+      "gesproken": "...it locks up. And that's why...",
+      "gesprokenAls": "It locks up. And that's why this engine just died.",
+      "stilteVoor": 0.62, "stilteNa": 0.06,
+      "geluid": ["klap", "stilte", "sissen-na-stilte"]
+    }
+  ]
+}
