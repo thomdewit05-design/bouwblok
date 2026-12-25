@@ -15,7 +15,7 @@ const {serveUrl, composition} = await prepare(id);
 const t0 = Date.now(); let last = -1;
 const outputLocation = join(ROOT, range ? '.work' : 'out', `${id}${range ? '-proef' : ''}.mp4`);
 await renderMedia({
-  serveUrl, composition, outputLocation, codec: 'h264', audioCodec: 'aac', audioBitrate: '256k', sampleRate: 48000, crf: 17, pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'jpeg', jpegQuality: 95,
+  serveUrl, composition, outputLocation, codec: 'h264', audioCodec: 'aac', audioBitrate: '256k', sampleRate: 48000, videoBitrate: '14M', pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'jpeg', jpegQuality: 95,
   concurrency: Number(process.env.CONCURRENCY ?? 0) || null, chromiumOptions, browserExecutable, timeoutInMilliseconds, frameRange: range ?? null,
   onProgress: ({renderedFrames}) => { const p = Math.floor(renderedFrames / 30); if (p !== last) { last = p; console.log(`${renderedFrames} frames, ${Math.round((Date.now() - t0) / 1000)} s`); } },
 });

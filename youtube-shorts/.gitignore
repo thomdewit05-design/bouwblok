@@ -2,3 +2,4 @@ node_modules/
 models/
 .work/
 out/stills/
+out/*.mp4
