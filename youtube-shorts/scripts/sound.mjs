@@ -34,13 +34,35 @@ const FX = {
   'sissen-na-stilte': (d) => ({x: S.shape(S.filter(S.noise(d, 41), 'bp', 5200, 0.7), (t) => smooth(0.62, 1.1, t) * (0.8 + 0.2 * Math.sin(t * 7))), gain: 0.05, fade: 0}),
 };
 
+// Tijd (s) binnen een scène waarop een woord begint
+const at = (sc, word, nth = 0) => { const w = sc.words.filter((x) => x.text.toLowerCase().replace(/[^a-z0-9']/g, '') === word)[nth]; if (!w) throw new Error(`Woord "${word}" niet gevonden in ${sc.id}`); return w.start - sc.from / timing.fps; };
+/** Banden en wind: ruis met een donkere en een lichte laag. speed(t) 0..1 */
+const road = (d, speed, seed) => S.shape(S.add(S.filter(S.noise(d, seed), 'bp', (t) => 120 + 300 * speed(t), 0.8).map((v) => v * 1.5), S.filter(S.noise(d, seed + 1), 'bp', (t) => 500 + 1500 * speed(t), 0.6).map((v) => v * 0.55)), (t) => speed(t) * (0.85 + 0.15 * Math.sin(t * 23)));
+const rub = (d, level, f, seed) => S.shape(S.add(S.filter(S.noise(d, seed), 'bp', f, 1.4), S.filter(S.noise(d, seed + 1), 'bp', f * 2.3, 3).map((v) => v * 0.6)), level);
+Object.assign(FX, {
+  'pedaal': () => ({x: S.add(S.shape(S.filter(S.noise(0.35, 51), 'bp', (t) => 400 + 3000 * t, 1.5), (t) => smooth(0, 0.1, t) * (1 - smooth(0.17, 0.24, t)) * 0.9), Float32Array.from({length: 0.6 * SR}, (_, i) => { const t = i / SR - 0.22; return t < 0 ? 0 : 1.3 * Math.sin(2 * Math.PI * (70 * t + 0.8 * (1 - Math.exp(-t * 60)))) * Math.exp(-t / 0.07) + 0.3 * Math.sin(2 * Math.PI * 412 * t) * Math.exp(-t / 0.05); })), gain: 0.75}),
+  'weg-snel': (d, sc) => ({x: road(d, (t) => 0.25 + 0.75 * smooth(at(sc, 'and') - 0.12, at(sc, 'and') - 0.05, t), 61), gain: 0.55, fade: 0.03}),
+  'wind': (d, sc) => ({x: S.scrape(d, (t) => 0.7 * smooth(at(sc, 'and') - 0.1, at(sc, 'and'), t), 63), gain: 0.09, fade: 0.03}),
+  'overgang': () => ({x: S.shape(S.filter(S.noise(0.5, 65), 'bp', (t) => 3500 * Math.exp(-t * 5) + 200, 1.5), (t) => smooth(0, 0.05, t) * (1 - smooth(0.2, 0.45, t))), gain: 0.5}),
+  'weg-remt': (d, sc) => ({x: road(d, (t) => 0.6 - 0.5 * smooth(at(sc, 'squeeze'), at(sc, 'slow') + 0.8, t), 67), gain: 0.32}),
+  'rem-aanleggen': (d, sc) => { const a = at(sc, 'squeeze'); return {x: S.add(rub(d, (t) => smooth(a, a + 0.15, t) * (1 - smooth(a + 1.8, d - 0.2, t)), 900, 69), S.shape(S.filter(S.noise(d, 70), 'lp', 300), (t) => (t > a ? 2.5 * Math.exp(-(t - a) / 0.04) : 0))), gain: 0.4}; },
+  'remstoten': (d, sc) => { const a = at(sc, 'stop'), b = at(sc, 'three') - 0.07; return {x: S.add(rub(d, (t) => (t > a && t < b ? Math.sin(Math.PI * (((t - a) / (b - a)) * 9 % 1)) ** 1.5 : 0), 1100, 71), road(d, () => 0.4, 73).map((v) => v * 0.5)), gain: 0.45}; },
+  // Echte remmen piepen rond 2 tot 4 kHz, met een licht zwevende toon
+  'piep': (d, sc) => { const a = at(sc, 'metal'), q = at(sc, 'squeal') - 0.1; let p1 = 0, p2 = 0; return {x: Float32Array.from({length: Math.round(d * SR)}, (_, i) => { const t = i / SR, f = 2450 + 60 * Math.sin(t * 31) + 25 * Math.sin(t * 77); p1 += 2 * Math.PI * f / SR; p2 += 2 * Math.PI * f * 1.507 / SR; return Math.tanh(1.5 * (Math.sin(p1) + 0.35 * Math.sin(p2))) * (0.22 * smooth(a, a + 0.3, t) + 0.78 * smooth(q, q + 0.15, t)) * (0.8 + 0.2 * Math.sin(t * 43)); }), gain: 0.15}; },
+  'weg-laag': (d) => ({x: road(d, () => 0.5, 75), gain: 0.3}),
+  'koken': (d, sc) => { const a = at(sc, 'boils'); return {x: S.bubbles(d, (t) => 1 + 38 * smooth(a - 0.2, a + 2, t), 160, 700, 77), gain: 0.3}; },
+  'gloed': (d) => ({x: S.add(S.filter(S.noise(d, 79), 'bp', 5200, 0.7).map((v) => v * 0.25), S.filter(S.noise(d, 80), 'bp', 210, 1).map((v) => v * 0.9)), gain: 0.22}),
+  'pedaal-zakt': (d, sc) => { const a = at(sc, 'sinks') - 0.25, b = at(sc, 'floor') + 0.25; let p = 0; return {x: S.add(Float32Array.from({length: Math.round(d * SR)}, (_, i) => { const t = i / SR, g = smooth(a, a + 0.2, t) * (1 - smooth(b - 0.1, b, t)); p += (95 + 40 * Math.sin(t * 6) + 30 * Math.sin(t * 17)) / SR; return g * (((p % 1) * 2 - 1) * 0.3); }), S.filter(S.bubbles(d, (t) => (t > a && t < b ? 24 : 1), 120, 420, 81), 'lp', 1500), S.shape(S.filter(S.noise(d, 82), 'lp', 240), (t) => (t > b ? 3 * Math.exp(-(t - b) / 0.05) : 0))), gain: 0.32}; },
+  'wind-op': (d) => ({x: road(d, (t) => 0.06 + 0.19 * smooth(d - 1.2, d, t), 61), gain: 0.55, fade: 0.01}),
+});
+
 const total = Math.round(timing.totalFrames / timing.fps * SR), fx = new Float32Array(total);
 const v0 = readWavMono(join(ROOT, 'public', id, 'voice.wav')), voice = S.filter(resample(v0.samples, v0.rate, SR), 'hp', 80);
 timing.scenes.forEach((sc, i) => {
   const from = sc.from / timing.fps, d = sc.frames / timing.fps;
   for (const name of script.scenes[i].geluid) {
     if (!FX[name]) throw new Error(`Onbekend geluid "${name}". Bekend: ${Object.keys(FX).join(', ')}`);
-    const e = FX[name](d); if (!e) continue;
+    const e = FX[name](d, sc); if (!e) continue;
     const at = e.at ?? 0, len = Math.min(e.x.length, Math.round((d - at) * SR)), fade = (e.fade ?? FADE) || 0.002;
     for (let k = 0; k < len; k++) { const t = k / SR, o = Math.round((from + at) * SR) + k; if (o < total) fx[o] += e.x[k] * e.gain * (e.x.length < d * SR * 0.7 ? 1 : smooth(0, fade, t) * (1 - smooth(len / SR - fade, len / SR, t))); }
   }

@@ -1,0 +1,425 @@
+{
+ "fps": 30,
+ "totalFrames": 802,
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "frames": 88,
+   "voiceStart": 0,
+   "voiceEnd": 2.572875,
+   "words": [
+    {
+     "text": "You",
+     "start": 0,
+     "end": 0.17
+    },
+    {
+     "text": "press",
+     "start": 0.17,
+     "end": 0.43
+    },
+    {
+     "text": "the",
+     "start": 0.43,
+     "end": 0.67
+    },
+    {
+     "text": "brake.",
+     "start": 0.67,
+     "end": 1.32
+    },
+    {
+     "text": "And",
+     "start": 1.32,
+     "end": 1.475
+    },
+    {
+     "text": "nothing",
+     "start": 1.475,
+     "end": 1.81
+    },
+    {
+     "text": "happens.",
+     "start": 1.81,
+     "end": 2.573
+    }
+   ]
+  },
+  {
+   "id": "pads",
+   "from": 88,
+   "frames": 182,
+   "voiceStart": 3.233333333333333,
+   "voiceEnd": 8.599666666666666,
+   "words": [
+    {
+     "text": "New",
+     "start": 3.233,
+     "end": 3.443
+    },
+    {
+     "text": "brake",
+     "start": 3.443,
+     "end": 3.668
+    },
+    {
+     "text": "pads",
+     "start": 3.668,
+     "end": 4.063
+    },
+    {
+     "text": "are",
+     "start": 4.063,
+     "end": 4.403
+    },
+    {
+     "text": "twelve",
+     "start": 4.403,
+     "end": 4.783
+    },
+    {
+     "text": "millimeters",
+     "start": 4.783,
+     "end": 5.263
+    },
+    {
+     "text": "thick.",
+     "start": 5.263,
+     "end": 6.023
+    },
+    {
+     "text": "They",
+     "start": 6.023,
+     "end": 6.213
+    },
+    {
+     "text": "squeeze",
+     "start": 6.213,
+     "end": 6.508
+    },
+    {
+     "text": "a",
+     "start": 6.508,
+     "end": 6.703
+    },
+    {
+     "text": "spinning",
+     "start": 6.703,
+     "end": 7.033
+    },
+    {
+     "text": "disc",
+     "start": 7.033,
+     "end": 7.323
+    },
+    {
+     "text": "to",
+     "start": 7.323,
+     "end": 7.703
+    },
+    {
+     "text": "slow",
+     "start": 7.703,
+     "end": 7.923
+    },
+    {
+     "text": "you",
+     "start": 7.923,
+     "end": 8.163
+    },
+    {
+     "text": "down.",
+     "start": 8.163,
+     "end": 8.6
+    }
+   ]
+  },
+  {
+   "id": "wear",
+   "from": 270,
+   "frames": 175,
+   "voiceStart": 9.15,
+   "voiceEnd": 14.280375,
+   "words": [
+    {
+     "text": "Every",
+     "start": 9.15,
+     "end": 9.38
+    },
+    {
+     "text": "stop",
+     "start": 9.38,
+     "end": 9.72
+    },
+    {
+     "text": "grinds",
+     "start": 9.72,
+     "end": 10.36
+    },
+    {
+     "text": "a",
+     "start": 10.36,
+     "end": 10.445
+    },
+    {
+     "text": "little",
+     "start": 10.445,
+     "end": 10.705
+    },
+    {
+     "text": "away.",
+     "start": 10.705,
+     "end": 11.24
+    },
+    {
+     "text": "At",
+     "start": 11.24,
+     "end": 11.38
+    },
+    {
+     "text": "three",
+     "start": 11.38,
+     "end": 11.64
+    },
+    {
+     "text": "millimeters,",
+     "start": 11.64,
+     "end": 12.32
+    },
+    {
+     "text": "a",
+     "start": 12.32,
+     "end": 12.5
+    },
+    {
+     "text": "metal",
+     "start": 12.5,
+     "end": 12.76
+    },
+    {
+     "text": "tab",
+     "start": 12.76,
+     "end": 13.06
+    },
+    {
+     "text": "starts",
+     "start": 13.06,
+     "end": 13.44
+    },
+    {
+     "text": "to",
+     "start": 13.44,
+     "end": 13.74
+    },
+    {
+     "text": "squeal.",
+     "start": 13.74,
+     "end": 14.28
+    }
+   ]
+  },
+  {
+   "id": "steel",
+   "from": 445,
+   "frames": 97,
+   "voiceStart": 14.983333333333334,
+   "voiceEnd": 17.556083333333333,
+   "words": [
+    {
+     "text": "Ignore",
+     "start": 14.983,
+     "end": 15.393
+    },
+    {
+     "text": "it,",
+     "start": 15.393,
+     "end": 16.163
+    },
+    {
+     "text": "and",
+     "start": 16.163,
+     "end": 16.318
+    },
+    {
+     "text": "bare",
+     "start": 16.318,
+     "end": 16.508
+    },
+    {
+     "text": "steel",
+     "start": 16.508,
+     "end": 16.733
+    },
+    {
+     "text": "cuts",
+     "start": 16.733,
+     "end": 16.923
+    },
+    {
+     "text": "into",
+     "start": 16.923,
+     "end": 17.113
+    },
+    {
+     "text": "the",
+     "start": 17.113,
+     "end": 17.268
+    },
+    {
+     "text": "disc.",
+     "start": 17.268,
+     "end": 17.556
+    }
+   ]
+  },
+  {
+   "id": "boil",
+   "from": 542,
+   "frames": 174,
+   "voiceStart": 18.216666666666665,
+   "voiceEnd": 23.482458333333334,
+   "words": [
+    {
+     "text": "The",
+     "start": 18.217,
+     "end": 18.372
+    },
+    {
+     "text": "heat",
+     "start": 18.372,
+     "end": 18.627
+    },
+    {
+     "text": "boils",
+     "start": 18.627,
+     "end": 18.887
+    },
+    {
+     "text": "your",
+     "start": 18.887,
+     "end": 19.247
+    },
+    {
+     "text": "brake",
+     "start": 19.247,
+     "end": 19.472
+    },
+    {
+     "text": "fluid.",
+     "start": 19.472,
+     "end": 20.317
+    },
+    {
+     "text": "Now",
+     "start": 20.317,
+     "end": 20.527
+    },
+    {
+     "text": "there's",
+     "start": 20.527,
+     "end": 20.867
+    },
+    {
+     "text": "gas",
+     "start": 20.867,
+     "end": 21.087
+    },
+    {
+     "text": "in",
+     "start": 21.087,
+     "end": 21.367
+    },
+    {
+     "text": "the",
+     "start": 21.367,
+     "end": 21.522
+    },
+    {
+     "text": "line,",
+     "start": 21.522,
+     "end": 22.057
+    },
+    {
+     "text": "and",
+     "start": 22.057,
+     "end": 22.212
+    },
+    {
+     "text": "gas",
+     "start": 22.212,
+     "end": 22.387
+    },
+    {
+     "text": "just",
+     "start": 22.387,
+     "end": 22.687
+    },
+    {
+     "text": "squashes.",
+     "start": 22.687,
+     "end": 23.482
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "from": 716,
+   "frames": 86,
+   "voiceStart": 24.016666666666666,
+   "voiceEnd": 26.670666666666644,
+   "words": [
+    {
+     "text": "So",
+     "start": 24.017,
+     "end": 24.167
+    },
+    {
+     "text": "the",
+     "start": 24.167,
+     "end": 24.322
+    },
+    {
+     "text": "pedal",
+     "start": 24.322,
+     "end": 24.547
+    },
+    {
+     "text": "sinks",
+     "start": 24.547,
+     "end": 24.827
+    },
+    {
+     "text": "to",
+     "start": 24.827,
+     "end": 25.187
+    },
+    {
+     "text": "the",
+     "start": 25.187,
+     "end": 25.342
+    },
+    {
+     "text": "floor.",
+     "start": 25.342,
+     "end": 26.017
+    },
+    {
+     "text": "And",
+     "start": 26.017,
+     "end": 26.172
+    },
+    {
+     "text": "one",
+     "start": 26.172,
+     "end": 26.347
+    },
+    {
+     "text": "day...",
+     "start": 26.347,
+     "end": 26.607
+    }
+   ]
+  }
+ ]
+}

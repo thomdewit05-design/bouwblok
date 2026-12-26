@@ -8,6 +8,7 @@ export type OilLook = {
   flow: number;     // afgelegde weg van de stroom (niet de tijd, zodat de olie kan vertragen)
   amp?: number;     // hoe bobbelig het oppervlak is
   bump?: number; scale?: number; grime?: number; opacity?: number; along?: 'uv' | 'pos'; axis?: V3; glow?: number;
+  color?: string;    // eigen kleur, bijvoorbeeld voor remvloeistof
   dull?: boolean;   // doffe, uitgewerkte olie zonder spiegeling
 };
 export const oilColor = (age: number) => {
@@ -38,7 +39,7 @@ export const useOil = (o: OilLook) => {
     };
     return m;
   }, []);
-  const c = oilColor(o.age), u = mat.userData.u;
+  const c = o.color ? new THREE.Color(o.color) : oilColor(o.age), u = mat.userData.u;
   mat.color.copy(c); mat.clearcoat = o.dull ? 0.12 : lerp(1, 0.55, o.age); mat.specularIntensity = o.dull ? 0.25 : 1; mat.roughness = lerp(0.06, 0.38, o.age); mat.opacity = o.opacity ?? 1; mat.envMapIntensity = lerp(1.5, 0.45, o.age ** 2);
   u.uFlow.value = o.flow; u.uAmp.value = o.amp ?? 0.05; u.uBump.value = o.bump ?? 0.05; u.uScale.value = o.scale ?? 1; u.uGrime.value = o.grime ?? 0;
   u.uGlow.value.copy(c).multiplyScalar((o.glow ?? 1) * lerp(0.75, 0.05, clamp(o.age * 1.3)));

@@ -1,0 +1,20 @@
+{
+  "titel": "What if you never changed your brake pads?",
+  "beschrijving": "What really happens to your brakes when you ignore that squeal. #cars #brakes #whatif",
+  "vastgezetteReactie": "What should we destroy next: coolant, tires or the clutch?",
+  "stem": {"naam": "am_michael", "nummer": 16, "snelheid": 0.92},
+  "scenes": [
+    {"id": "hook", "stilstaandBeeld": 0.75, "gesproken": "You press the brake. And nothing happens.", "tekstInBeeld": "NO BRAKES",
+     "stilteVoor": 0.0, "stilteNa": 0.35, "geluid": ["pedaal", "weg-snel", "wind"]},
+    {"id": "pads", "stilstaandBeeld": 0.4, "gesproken": "New brake pads are twelve millimeters thick. They squeeze a spinning disc to slow you down.",
+     "stilteVoor": 0.3, "stilteNa": 0.4, "geluid": ["overgang", "weg-remt", "rem-aanleggen"]},
+    {"id": "wear", "stilstaandBeeld": 0.87, "gesproken": "Every stop grinds a little away. At three millimeters, a metal tab starts to squeal.",
+     "stilteVoor": 0.15, "stilteNa": 0.55, "geluid": ["remstoten", "piep"]},
+    {"id": "steel", "stilstaandBeeld": 0.6, "gesproken": "Ignore it, and bare steel cuts into the disc.",
+     "stilteVoor": 0.15, "stilteNa": 0.5, "geluid": ["schuren", "vonken", "weg-laag"]},
+    {"id": "boil", "stilstaandBeeld": 0.6, "gesproken": "The heat boils your brake fluid. Now there's gas in the line, and gas just squashes.",
+     "stilteVoor": 0.15, "stilteNa": 0.4, "geluid": ["koken", "gloed"]},
+    {"id": "floor", "stilstaandBeeld": 0.52, "gesproken": "So the pedal sinks to the floor. And one day...", "gesprokenAls": "So the pedal sinks to the floor. And one day you press the brake.",
+     "stilteVoor": 0.15, "stilteNa": 0.05, "geluid": ["pedaal-zakt", "wind-op"]}
+  ]
+}
