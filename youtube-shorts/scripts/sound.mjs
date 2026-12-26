@@ -56,6 +56,27 @@ Object.assign(FX, {
   'wind-op': (d) => ({x: road(d, (t) => 0.06 + 0.19 * smooth(d - 1.2, d, t), 61), gain: 0.55, fade: 0.01}),
 });
 
+/** Motor met een droge, tikkende bijklank: metaal zonder koeling. dry(t) 0..1 */
+const hotEngine = (d, rev, dry, seed) => S.add(S.engine(d, rev, (t) => 0.1 + 0.6 * dry(t), seed), S.shape(S.filter(S.noise(d, seed + 40), 'bp', 1900, 6), (t) => 1.6 * dry(t) * Math.max(0, Math.sin(2 * Math.PI * 13 * t)) ** 12));
+const hiss = (d, level, f, seed) => S.shape(S.filter(S.noise(d, seed), 'bp', f, 0.7), level);
+/** Krakend rubber of kreunend metaal: haperende toon door een resonantie */
+const creak = (d, level, f, seed) => { const r = S.rng(seed), x = S.buf(d); let next = 0; for (let i = 0; i < x.length; i++) if (i >= next) { x[i] = 6 * (0.6 + 0.4 * r()); next = i + SR / (f(i / SR) * (1 + 0.25 * r())); } return S.shape(S.add(S.filter(x, 'bp', 430, 7), S.filter(x, 'bp', 1130, 9)), level); };
+Object.assign(FX, {
+  'slang-barst': () => ({x: S.add(bang(0.5, 0.35).map((v) => v * 0.8), hiss(0.5, (t) => 1.6 * Math.exp(-t / 0.12), 1500, 91)), gain: 0.6}),
+  'spuiten': (d, sc) => { const c = at(sc, 'now') - 0.1; return {x: S.add(hiss(d, (t) => 0.9 * (1 - 0.8 * smooth(c - 0.03, c + 0.03, t)), 2600, 92), S.bubbles(d, () => 34, 300, 1100, 93).map((v) => v * 0.6)), gain: 0.22, fade: 0.01}; },
+  'motor-droog': (d, sc) => { const c = at(sc, 'now') - 0.1; return {x: S.shape(hotEngine(d, steady(27), (t) => 0.5 * smooth(c, d, t), 94), (t) => 0.35 + 0.65 * smooth(c - 0.03, c + 0.03, t)), gain: 0.27}; },
+  'motor-rustig': (d, sc) => { const c = at(sc, 'that') - 0.07; return {x: S.shape(S.engine(d, steady(22), steady(0.05), 95), (t) => 1 - 0.75 * smooth(c - 0.05, c + 0.05, t)), gain: 0.3}; },
+  'stromen': (d, sc) => { const c = at(sc, 'that') - 0.07; return {x: S.shape(S.add(S.bubbles(d, () => 22, 180, 620, 96), hiss(d, () => 0.35, 480, 97)), (t) => 0.25 + 0.75 * smooth(c - 0.05, c + 0.05, t)), gain: 0.32}; },
+  'motor-heet': (d) => ({x: hotEngine(d, (t) => 25 - 4 * smooth(0, d, t), (t) => 0.3 + 0.7 * smooth(0, d, t), 98), gain: 0.34}),
+  'tikken': (d) => ({x: S.add(S.crackle(d, 16, 99), hiss(d, (t) => 0.8 * (1 - smooth(1.2, 3, t)), 4200, 100)), gain: 0.14}),
+  'motor-ver': (d) => ({x: S.filter(hotEngine(d, steady(21), steady(0.5), 101), 'lp', 420, 0.8), gain: 0.34}),
+  'leeglopen': (d, sc) => { const a = at(sc, 'its') - 0.7; return {x: S.bubbles(d, (t) => (t < a ? 5 : 30 * (1 - smooth(a, a + 1.9, t)) + 2.2), 170, 640, 102), gain: 0.3}; },
+  'kreunen': (d, sc) => { const a = at(sc, 'warps') - 0.2, b = at(sc, 'blows') - 0.07; return {x: S.add(creak(d, (t) => smooth(a, a + 0.4, t) * (1 - smooth(b - 0.05, b, t)), (t) => 34 + 50 * smooth(a, b, t), 103), S.shape(hotEngine(d, steady(22), steady(0.8), 104), (t) => (t < b ? 0.6 : 0.95))), gain: 0.25}; },
+  'pakking': (d, sc) => { const b = at(sc, 'blows') - 0.07, k = bang(0.4, 0.3), x = hiss(d, (t) => (t < b ? 0 : 0.9 * (0.55 + 0.45 * Math.abs(Math.sin((t - b) * 2 * Math.PI * 6.5)))), 2100, 105); k.forEach((v, i) => { const j = Math.round(b * SR) + i; if (j < x.length) x[j] += v * 1.3; }); return {x, gain: 0.45, fade: 0.05}; },
+  'klemlopen': (d, sc) => { const s = at(sc, 'swell') - 0.1, j = at(sc, 'jam') + 0.03, k = bang(0.45, 0.35), x = S.add(S.shape(hotEngine(d, (t) => 24 * (1 - 0.7 * smooth(s, j, t)), steady(0.9), 106), (t) => (t < j ? 0.8 : 0)), S.scrape(d, (t) => (t < j ? 0.55 * smooth(s, j, t) : 0), 107)); k.forEach((v, i) => { const q = Math.round(j * SR) + i; if (q < x.length) x[q] += v * 1.5; }); return {x, gain: 0.3, fade: 0.02}; },
+  'slang-kraakt': (d, sc) => { const a = at(sc, 'and', 1) - 0.1; return {x: S.add(creak(d, (t) => 0.8 * smooth(a, d, t), (t) => 22 + 70 * smooth(a, d, t), 108), hiss(d, (t) => 0.5 * smooth(a, d, t), 3000, 109)), gain: 0.15, fade: 0.01}; },
+});
+
 const total = Math.round(timing.totalFrames / timing.fps * SR), fx = new Float32Array(total);
 const v0 = readWavMono(join(ROOT, 'public', id, 'voice.wav')), voice = S.filter(resample(v0.samples, v0.rate, SR), 'hp', 80);
 timing.scenes.forEach((sc, i) => {
@@ -70,8 +91,9 @@ timing.scenes.forEach((sc, i) => {
 // Stem naar vaste sterkte; effecten zakken weg zodra er gesproken wordt
 let sq = 0, n = 0; voice.forEach((v) => { if (Math.abs(v) > 0.01) { sq += v * v; n++; } });
 const vg = 0.16 / Math.sqrt(sq / n); let env = 0;
+const duck = script.dempen ?? 0.62; // hoeveel de effecten zakken zolang er gesproken wordt
 const mix = new Float32Array(total);
-for (let i = 0; i < total; i++) { const v = (voice[i] ?? 0) * vg, a = Math.abs(v); env += (a - env) * (a > env ? 0.004 : 0.00009); mix[i] = Math.tanh(v * 1.25) / 1.1 + fx[i] * (1 - 0.62 * smooth(0.01, 0.07, env)); }
+for (let i = 0; i < total; i++) { const v = (voice[i] ?? 0) * vg, a = Math.abs(v); env += (a - env) * (a > env ? 0.004 : 0.00009); mix[i] = Math.tanh(v * 1.25) / 1.1 + fx[i] * (1 - duck * smooth(0.01, 0.07, env)); }
 let pk = 0; mix.forEach((v) => { pk = Math.max(pk, Math.abs(v)); });
 const raw = join(ROOT, '.work', 'mix-raw.wav'), out = join(ROOT, 'public', id, 'mix.wav');
 execFileSync(process.execPath, ['-e', `require('fs').mkdirSync(${JSON.stringify(join(ROOT, '.work'))},{recursive:true})`]);

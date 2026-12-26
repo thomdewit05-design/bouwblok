@@ -130,7 +130,9 @@ for (const sc of script.scenes) {
   if (all.length > keep.length) {
     const t = starts[keep.length], w = Math.round(rate * 0.012);
     let low = Infinity, cut = t;
-    for (let s = t - 0.13; s < t + 0.07; s += 0.002) {
+    // Niet vóór het laatste woord klaar kan zijn: een k of t midden in een woord is ook even stil
+    const first = Math.min(t, Math.max(t - 0.13, starts[keep.length - 1] + 0.055 * norm(keep.at(-1)).length));
+    for (let s = first; s < t + 0.07; s += 0.002) {
       const p = Math.round(s * rate); let e = 0;
       for (let k = p - w; k < p + w; k++) e += (x[k] ?? 0) ** 2;
       if (e < low) { low = e; cut = s; }

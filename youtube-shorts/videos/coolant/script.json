@@ -1,0 +1,21 @@
+{
+  "titel": "What if your engine lost its coolant?",
+  "beschrijving": "Why a burst hose can kill an engine in minutes, and why the gauge might not warn you. #cars #engine #whatif",
+  "vastgezetteReactie": "What should we destroy next: tires, the clutch or the battery?",
+  "stem": {"naam": "am_michael", "nummer": 16, "snelheid": 0.92},
+  "dempen": 0.8,
+  "scenes": [
+    {"id": "hook", "stilstaandBeeld": 0.3, "gesproken": "Your engine lost its coolant. Now it has minutes to live.", "tekstInBeeld": "NO COOLANT",
+     "stilteVoor": 0.0, "stilteNa": 0.35, "geluid": ["slang-barst", "spuiten", "motor-droog"]},
+    {"id": "normal", "stilstaandBeeld": 0.35, "gesproken": "Fuel burns at two thousand degrees. Coolant carries that heat to the radiator.",
+     "stilteVoor": 0.25, "stilteNa": 0.4, "geluid": ["overgang", "motor-rustig", "stromen"]},
+    {"id": "hot", "stilstaandBeeld": 0.75, "gesproken": "Without it, the heat has nowhere to go. The metal just gets hotter and hotter.",
+     "stilteVoor": 0.15, "stilteNa": 0.4, "geluid": ["motor-heet", "tikken"]},
+    {"id": "gauge", "stilstaandBeeld": 0.8, "gesproken": "But the gauge can still look normal. Its sensor is hanging in air.",
+     "stilteVoor": 0.15, "stilteNa": 0.45, "geluid": ["motor-ver", "leeglopen"]},
+    {"id": "warp", "stilstaandBeeld": 0.75, "gesproken": "Then the cylinder head warps, and the gasket blows.",
+     "stilteVoor": 0.15, "stilteNa": 0.6, "geluid": ["kreunen", "pakking"]},
+    {"id": "jam", "stilstaandBeeld": 0.42, "gesproken": "The pistons swell, and jam. And all because...", "gesprokenAls": "The pistons swell, and jam. And all because your engine lost its coolant.",
+     "stilteVoor": 0.15, "stilteNa": 0.05, "geluid": ["klemlopen", "slang-kraakt"]}
+  ]
+}
