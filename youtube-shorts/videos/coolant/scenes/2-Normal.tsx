@@ -13,7 +13,7 @@ export const Normal: React.FC<SceneProps> = ({t}) => {
   const f = useCurrentFrame(), two = wordFrame(t, 'two') - 2, cut = wordFrame(t, 'that') - 2, w = wobble(f / 30, 1) * 0.05;
   if (f < cut) { const u = f / cut; return <>
     <Stage key="c" shot={{pos: [lerp(-1.6, 1.5, smooth(0, 1, u)) + w, lerp(1.1, 0.6, u), lerp(6.4, 7.3, u)], target: [0, lerp(-0.1, -0.35, u), -0.2], fov: 42, roll: 0.02 * wobble(f / 30, 3)}} fx={{aperture: 1, flash: 0.08 * (1 - smooth(0, 4, f)), bloom: 0.6}} lights={WET}>
-      <Cylinder theta={(f - two + 5) * 0.068} frame={f} level={1} flow={f * 0.07} heat={0.05} />
+      <Cylinder theta={(f - two + 3) * 0.042} frame={f} level={1} flow={f * 0.07} heat={0.05} />
     </Stage>
     {f >= two && f < wordFrame(t, 'coolant') + 4 && <Temp deg={2000 * smooth(two - 1, two + 10, f)} hot={1} pop={Math.exp(-(f - two) / 4)} />}
   </>; }

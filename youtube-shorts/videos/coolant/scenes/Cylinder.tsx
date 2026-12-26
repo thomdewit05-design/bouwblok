@@ -20,7 +20,7 @@ const lift = (d: number) => { let m = 0; for (let i = -30; i <= 30; i++) { const
 const TILT = 0.414, VALVES = [[-1, 470], [1, 250]] as const; // inlaat links, uitlaat rechts
 
 const G = () => once('coolCylGeo', () => {
-  const halfRing = (ri: number, ro: number, h: number, y0: number) => { const s = new THREE.Shape(); s.absarc(0, 0, ro, 0, Math.PI, false); s.absarc(0, 0, ri, Math.PI, 0, true); s.closePath(); return cutGroups(extrude(s, h, 0, 48).rotateX(-Math.PI / 2).translate(0, y0, 0)); };
+  const halfRing = (ri: number, ro: number, h: number, y0: number) => { const s = new THREE.Shape(); s.absarc(0, 0, ro, 0, Math.PI, false); s.absarc(0, 0, ri, Math.PI, 0, true); s.closePath(); return cutGroups(extrude(s, h, 0, 220).rotateX(-Math.PI / 2).translate(0, y0, 0)); };
   const slab = (r: number, h: number, y0: number) => { const s = new THREE.Shape(); s.moveTo(-W, 0); s.lineTo(-r, 0); s.absarc(0, 0, r, Math.PI, 0, true); s.lineTo(W, 0); s.lineTo(W, 2.1); s.lineTo(-W, 2.1); s.closePath(); return cutGroups(extrude(s, h, 0, 48).rotateX(-Math.PI / 2).translate(0, y0, 0)); };
   const cavity = (m: number) => [[1.42, 0], [1.42, 0.34], [1.86, 0.5], [1.86, 1.35], [1.14, 1.35], [1.14, 0]].map(([x, y]) => [x * m, y]);
   const head = () => {
