@@ -1,0 +1,497 @@
+{
+ "fps": 30,
+ "totalFrames": 806,
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "frames": 57,
+   "voiceStart": 0.12,
+   "voiceEnd": 1.5907083333333332,
+   "words": [
+    {
+     "text": "Stop!",
+     "start": 0.12,
+     "end": 0.7
+    },
+    {
+     "text": "Do",
+     "start": 0.7,
+     "end": 0.82
+    },
+    {
+     "text": "not",
+     "start": 0.82,
+     "end": 0.975
+    },
+    {
+     "text": "press",
+     "start": 0.975,
+     "end": 1.2
+    },
+    {
+     "text": "that",
+     "start": 1.2,
+     "end": 1.39
+    },
+    {
+     "text": "button!",
+     "start": 1.39,
+     "end": 1.591
+    }
+   ]
+  },
+  {
+   "id": "free",
+   "from": 57,
+   "frames": 67,
+   "voiceStart": 2.28,
+   "voiceEnd": 3.8882916666666665,
+   "words": [
+    {
+     "text": "The",
+     "start": 2.28,
+     "end": 2.45
+    },
+    {
+     "text": "sign",
+     "start": 2.45,
+     "end": 2.69
+    },
+    {
+     "text": "says",
+     "start": 2.69,
+     "end": 2.95
+    },
+    {
+     "text": "free",
+     "start": 2.95,
+     "end": 3.25
+    },
+    {
+     "text": "coins!",
+     "start": 3.25,
+     "end": 3.888
+    }
+   ]
+  },
+  {
+   "id": "trap",
+   "from": 124,
+   "frames": 55,
+   "voiceStart": 4.283333333333334,
+   "voiceEnd": 5.714,
+   "words": [
+    {
+     "text": "Nothing",
+     "start": 4.283,
+     "end": 4.593
+    },
+    {
+     "text": "is",
+     "start": 4.593,
+     "end": 4.733
+    },
+    {
+     "text": "free!",
+     "start": 4.733,
+     "end": 4.933
+    },
+    {
+     "text": "It",
+     "start": 4.933,
+     "end": 5.113
+    },
+    {
+     "text": "is",
+     "start": 5.113,
+     "end": 5.233
+    },
+    {
+     "text": "a",
+     "start": 5.233,
+     "end": 5.318
+    },
+    {
+     "text": "trap!",
+     "start": 5.318,
+     "end": 5.714
+    }
+   ]
+  },
+  {
+   "id": "nice",
+   "from": 179,
+   "frames": 58,
+   "voiceStart": 6.116666666666667,
+   "voiceEnd": 7.640958333333334,
+   "words": [
+    {
+     "text": "What",
+     "start": 6.117,
+     "end": 6.327
+    },
+    {
+     "text": "if",
+     "start": 6.327,
+     "end": 6.447
+    },
+    {
+     "text": "it",
+     "start": 6.447,
+     "end": 6.587
+    },
+    {
+     "text": "is",
+     "start": 6.587,
+     "end": 6.787
+    },
+    {
+     "text": "a",
+     "start": 6.787,
+     "end": 6.887
+    },
+    {
+     "text": "nice",
+     "start": 6.887,
+     "end": 7.107
+    },
+    {
+     "text": "trap?",
+     "start": 7.107,
+     "end": 7.641
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "from": 237,
+   "frames": 50,
+   "voiceStart": 8.05,
+   "voiceEnd": 9.352083333333335,
+   "words": [
+    {
+     "text": "Forget",
+     "start": 8.05,
+     "end": 8.31
+    },
+    {
+     "text": "it!",
+     "start": 8.31,
+     "end": 8.43
+    },
+    {
+     "text": "Go",
+     "start": 8.43,
+     "end": 8.56
+    },
+    {
+     "text": "home",
+     "start": 8.56,
+     "end": 8.76
+    },
+    {
+     "text": "right",
+     "start": 8.76,
+     "end": 8.985
+    },
+    {
+     "text": "now!",
+     "start": 8.985,
+     "end": 9.352
+    }
+   ]
+  },
+  {
+   "id": "okay",
+   "from": 287,
+   "frames": 59,
+   "voiceStart": 9.716666666666667,
+   "voiceEnd": 11.092458333333333,
+   "words": [
+    {
+     "text": "Fine!",
+     "start": 9.717,
+     "end": 10.227
+    },
+    {
+     "text": "I",
+     "start": 10.227,
+     "end": 10.312
+    },
+    {
+     "text": "will",
+     "start": 10.312,
+     "end": 10.502
+    },
+    {
+     "text": "go",
+     "start": 10.502,
+     "end": 10.622
+    },
+    {
+     "text": "home!",
+     "start": 10.622,
+     "end": 11.092
+    }
+   ]
+  },
+  {
+   "id": "alone",
+   "from": 346,
+   "frames": 65,
+   "voiceStart": 12.133333333333333,
+   "voiceEnd": 13.389166666666666,
+   "words": [
+    {
+     "text": "It",
+     "start": 12.133,
+     "end": 12.253
+    },
+    {
+     "text": "is",
+     "start": 12.253,
+     "end": 12.373
+    },
+    {
+     "text": "definitely",
+     "start": 12.373,
+     "end": 12.773
+    },
+    {
+     "text": "a",
+     "start": 12.773,
+     "end": 13.003
+    },
+    {
+     "text": "trap.",
+     "start": 13.003,
+     "end": 13.389
+    }
+   ]
+  },
+  {
+   "id": "what",
+   "from": 411,
+   "frames": 47,
+   "voiceStart": 13.95,
+   "voiceEnd": 14.929749999999999,
+   "words": [
+    {
+     "text": "But",
+     "start": 13.95,
+     "end": 14.105
+    },
+    {
+     "text": "what",
+     "start": 14.105,
+     "end": 14.295
+    },
+    {
+     "text": "if",
+     "start": 14.295,
+     "end": 14.415
+    },
+    {
+     "text": "it",
+     "start": 14.415,
+     "end": 14.535
+    },
+    {
+     "text": "is",
+     "start": 14.535,
+     "end": 14.655
+    },
+    {
+     "text": "not?",
+     "start": 14.655,
+     "end": 14.93
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "from": 458,
+   "frames": 74,
+   "voiceStart": 16.766666666666666,
+   "voiceEnd": 17.385875,
+   "words": [
+    {
+     "text": "I",
+     "start": 16.767,
+     "end": 16.897
+    },
+    {
+     "text": "knew",
+     "start": 16.897,
+     "end": 17.087
+    },
+    {
+     "text": "it!",
+     "start": 17.087,
+     "end": 17.386
+    }
+   ]
+  },
+  {
+   "id": "did",
+   "from": 532,
+   "frames": 51,
+   "voiceStart": 17.933333333333334,
+   "voiceEnd": 19.22779166666667,
+   "words": [
+    {
+     "text": "Did",
+     "start": 17.933,
+     "end": 18.103
+    },
+    {
+     "text": "you",
+     "start": 18.103,
+     "end": 18.263
+    },
+    {
+     "text": "press",
+     "start": 18.263,
+     "end": 18.488
+    },
+    {
+     "text": "the",
+     "start": 18.488,
+     "end": 18.683
+    },
+    {
+     "text": "button?",
+     "start": 18.683,
+     "end": 19.228
+    }
+   ]
+  },
+  {
+   "id": "no",
+   "from": 583,
+   "frames": 42,
+   "voiceStart": 19.583333333333332,
+   "voiceEnd": 20.537958333333332,
+   "words": [
+    {
+     "text": "No!",
+     "start": 19.583,
+     "end": 20.253
+    },
+    {
+     "text": "I",
+     "start": 20.253,
+     "end": 20.338
+    },
+    {
+     "text": "just",
+     "start": 20.338,
+     "end": 20.528
+    },
+    {
+     "text": "fell!",
+     "start": 20.528,
+     "end": 20.538
+    }
+   ]
+  },
+  {
+   "id": "rain",
+   "from": 625,
+   "frames": 67,
+   "voiceStart": 21.383333333333333,
+   "voiceEnd": 22.772666666666666,
+   "words": [
+    {
+     "text": "Look",
+     "start": 21.383,
+     "end": 21.593
+    },
+    {
+     "text": "at",
+     "start": 21.593,
+     "end": 21.773
+    },
+    {
+     "text": "all",
+     "start": 21.773,
+     "end": 21.928
+    },
+    {
+     "text": "these",
+     "start": 21.928,
+     "end": 22.153
+    },
+    {
+     "text": "coins!",
+     "start": 22.153,
+     "end": 22.773
+    }
+   ]
+  },
+  {
+   "id": "fair",
+   "from": 692,
+   "frames": 43,
+   "voiceStart": 23.216666666666665,
+   "voiceEnd": 24.18933333333333,
+   "words": [
+    {
+     "text": "That",
+     "start": 23.217,
+     "end": 23.407
+    },
+    {
+     "text": "is",
+     "start": 23.407,
+     "end": 23.527
+    },
+    {
+     "text": "so",
+     "start": 23.527,
+     "end": 23.647
+    },
+    {
+     "text": "unfair!",
+     "start": 23.647,
+     "end": 24.189
+    }
+   ]
+  },
+  {
+   "id": "again",
+   "from": 735,
+   "frames": 71,
+   "voiceStart": 24.8,
+   "voiceEnd": 26.125458333333334,
+   "words": [
+    {
+     "text": "I",
+     "start": 24.8,
+     "end": 24.99
+    },
+    {
+     "text": "will",
+     "start": 24.99,
+     "end": 25.18
+    },
+    {
+     "text": "press",
+     "start": 25.18,
+     "end": 25.41
+    },
+    {
+     "text": "it",
+     "start": 25.41,
+     "end": 25.59
+    },
+    {
+     "text": "again!",
+     "start": 25.59,
+     "end": 26.125
+    }
+   ]
+  }
+ ]
+}

@@ -138,6 +138,25 @@ Object.assign(FX, {
   'aanloop': (d, sc) => { const c = at(sc, 'how') - 3 * F, l = d - 15 * F, j = l - 17 * F, x = bar(d, (t) => 0.5 + 0.5 * smooth(l, d, t)); for (let t = c; t < j; t += 0.12) put(x, clack(250 + 60 * ((t * 100) % 2), 435, 0.1), t, 0.3); put(x, slide(0.4, 260, 620, 0.4), j, 0.45); put(x, clack(220, 436), l, 1.2); put(x, slide(0.3, 500, 1000, 0.25), d - 0.3, 1); return {x, gain: 0.28, fade: 0.002}; },
 });
 
+/** Munt: twee heldere tonen, zoals in een spel */
+const coin = (x, t, g = 1, k = 1) => { put(x, note(988 * k, 0.12), t, g); return put(x, note(1319 * k, 0.4), t + 0.06, g); };
+const steps = (x, a, b, g) => { for (let t = a, i = 0; t < b; t += 0.2, i++) put(x, clack(250 + 50 * (i % 2), 450 + i, 0.12), t, g); return x; };
+Object.assign(FX, {
+  'duik': (d) => { const x = S.buf(d); put(x, wind(0.35, (t) => 0.6 * (1 - t / 0.35), 460), 0, 1); put(x, bang(0.35, 0.25), 5 * F, 0.45); put(x, clack(260, 461), 5 * F, 1); put(x, boing(0.5, 200), 6 * F, 0.5); return {x, gain: 0.5, fade: 0.002}; },
+  'munt': (d) => ({x: coin(S.buf(d), 0, 0.8), gain: 0.32}),
+  'dreiging': (d) => ({x: drone(d, 62, (t) => 0.6 * smooth(0, 0.3, t)), gain: 0.22}),
+  'stappen': (d) => ({x: steps(S.buf(d), 0.2, d, 0.7), gain: 0.3}),
+  'stop-stappen': (d) => ({x: steps(S.buf(d), 0, 0.3, 0.7), gain: 0.3}),
+  // Stilte met krekels: getjirp in groepjes van drie
+  'krekels': (d) => { const x = S.buf(d); for (let t = 0.08; t < d - 0.2; t += 0.62) for (let k = 0; k < 3; k++) put(x, slide(0.045, 4300, 4500, 0.4), t + k * 0.065, 1); return {x, gain: 0.3}; },
+  'spanning': (d) => ({x: S.add(drone(d, 70, (t) => 0.5 * smooth(0, d, t)), S.shape(S.buf(d).map((_, i) => Math.sin(2 * Math.PI * 52 * i / SR)), (t) => 1.2 * Math.exp(-((t % 0.42) / 0.07)))), gain: 0.35}),
+  // Zelfde frames als in Press: drukken op 9, bel op 20, luik op 22, vallen vanaf 30, plof op 41
+  'luik': (d) => { const x = S.buf(d); put(x, clack(190, 465), 9 * F, 1.5); put(x, bang(0.25, 0.15), 9 * F, 0.4); put(x, note(1175, 0.5), 20 * F, 1); put(x, clack(420, 466), 23 * F, 1.4); put(x, creak(0.2, (t) => 1 - t / 0.2, () => 90, 467), 22 * F, 0.5); put(x, slide(0.36, 1500, 300, 0.5), 30 * F, 1); put(x, bang(0.4, 0.3), 41 * F, 0.8); put(x, clack(200, 468), 41 * F, 1); return {x, gain: 0.6, fade: 0.002}; },
+  'muntregen': (d) => { const x = S.buf(d); for (let i = 0; i < 26; i++) coin(x, 0.2 + i * (d - 0.4) / 26, 0.6, [1, 1.122, 1.26, 1.498][(i * 7) % 4]); return {x, gain: 0.2}; },
+  'munt-hoofd': (d) => { const x = S.buf(d); put(x, clack(880, 470), 5 * F, 1.2); coin(x, 5 * F, 0.8); return {x, gain: 0.4}; },
+  'lanceer': (d) => { const x = S.buf(d); for (let i = 0; i < 9; i++) put(x, note(660 * 1.09 ** i, 0.18), 0.03 + i * 0.05, 0.6); put(x, boing(0.6, 170), d - 11 * F, 1.2); put(x, bang(0.25, 0.15), d - 11 * F, 0.4); put(x, slide(0.36, 350, 1300, 0.35), d - 11 * F, 1); return {x, gain: 0.45, fade: 0.002}; },
+});
+
 const total = Math.round(timing.totalFrames / timing.fps * SR), fx = new Float32Array(total);
 const v0 = readWavMono(join(ROOT, 'public', id, 'voice.wav')), voice = S.filter(resample(v0.samples, v0.rate, SR), 'hp', 80);
 timing.scenes.forEach((sc, i) => {

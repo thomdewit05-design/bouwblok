@@ -24,7 +24,7 @@ export const Subtitles: React.FC<{scenes: SceneTiming[]; fps: number; top?: numb
   for (const s of scenes) {
     const chunks = chunkWords(s.words);
     for (let c = 0; c < chunks.length; c++) {
-      const ch = chunks[c], a = ch[0].start, next = chunks[c + 1]?.[0].start ?? Infinity, b = Math.min(ch.at(-1)!.end + 0.25, next);
+      const ch = chunks[c], a = ch[0].start, next = chunks[c + 1]?.[0].start ?? Infinity, b = Math.min(ch.at(-1)!.end + 0.25, next, (s.from + s.frames) / fps);
       if (t < a || t >= b) continue;
       const age = (t - a) * fps, size = Math.min(108, SAFE.width / (ch.reduce((n, w) => n + w.text.length + 0.75, 0) * 0.47)), pop = 1 + 0.12 * Math.exp(-age / 1.6);
       return (

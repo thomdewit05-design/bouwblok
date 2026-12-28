@@ -1,0 +1,230 @@
+{
+  "titel": "Never trust the red button",
+  "beschrijving": "The pro said it is a trap. The pro was right. A Roblox-style animated skit with Noob and Pro. Not affiliated with Roblox. #roblox #noobvspro #skit",
+  "vastgezetteReactie": "Be honest: would you press it?",
+  "stem": {
+    "naam": "am_fenrir",
+    "nummer": 14,
+    "snelheid": 1.02
+  },
+  "dempen": 0.93,
+  "scenes": [
+    {
+      "id": "hook",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.1,
+      "gesproken": "Stop! Do not press that button!",
+      "tekstInBeeld": "RED BUTTON",
+      "stilteVoor": 0.12,
+      "stilteNa": 0.3,
+      "geluid": [
+        "duik"
+      ]
+    },
+    {
+      "id": "free",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.6,
+      "gesproken": "The sign says free coins!",
+      "stilteVoor": 0.38,
+      "stilteNa": 0.25,
+      "geluid": [
+        "munt"
+      ]
+    },
+    {
+      "id": "trap",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "Nothing is free! It is a trap!",
+      "stilteVoor": 0.15,
+      "stilteNa": 0.25,
+      "geluid": [
+        "dreiging"
+      ]
+    },
+    {
+      "id": "nice",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.6,
+      "gesproken": "What if it is a nice trap?",
+      "stilteVoor": 0.15,
+      "stilteNa": 0.25,
+      "geluid": [
+        "munt"
+      ]
+    },
+    {
+      "id": "walk",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.6,
+      "gesproken": "Forget it! Go home right now!",
+      "stilteVoor": 0.15,
+      "stilteNa": 0.2,
+      "geluid": [
+        "dreiging"
+      ]
+    },
+    {
+      "id": "okay",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.6,
+      "gesproken": "Fine! I will go home!",
+      "stilteVoor": 0.15,
+      "stilteNa": 0.45,
+      "geluid": [
+        "stappen"
+      ]
+    },
+    {
+      "id": "alone",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.7,
+      "gesproken": "It is definitely a trap.",
+      "stilteVoor": 0.6,
+      "stilteNa": 0.3,
+      "geluid": [
+        "krekels"
+      ]
+    },
+    {
+      "id": "what",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.6,
+      "gesproken": "But what if it is not?",
+      "stilteVoor": 0.25,
+      "stilteNa": 0.35,
+      "geluid": [
+        "spanning"
+      ]
+    },
+    {
+      "id": "press",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.3,
+      "gesproken": "I knew it!",
+      "stilteVoor": 1.5,
+      "stilteNa": 0.35,
+      "geluid": [
+        "luik"
+      ]
+    },
+    {
+      "id": "did",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.6,
+      "gesproken": "Did you press the button?",
+      "stilteVoor": 0.2,
+      "stilteNa": 0.2,
+      "geluid": [
+        "stop-stappen"
+      ]
+    },
+    {
+      "id": "no",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.6,
+      "gesproken": "No! I just fell!",
+      "stilteVoor": 0.15,
+      "stilteNa": 0.3,
+      "geluid": [
+        "stilte"
+      ]
+    },
+    {
+      "id": "rain",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.6,
+      "gesproken": "Look at all these coins!",
+      "stilteVoor": 0.55,
+      "stilteNa": 0.3,
+      "geluid": [
+        "muntregen"
+      ]
+    },
+    {
+      "id": "fair",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "That is so unfair!",
+      "stilteVoor": 0.15,
+      "stilteNa": 0.3,
+      "geluid": [
+        "munt-hoofd"
+      ]
+    },
+    {
+      "id": "again",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.35,
+      "gesproken": "I will press it again!",
+      "stilteVoor": 0.3,
+      "stilteNa": 0.75,
+      "geluid": [
+        "lanceer"
+      ]
+    }
+  ]
+}
