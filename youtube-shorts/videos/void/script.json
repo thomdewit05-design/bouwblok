@@ -1,0 +1,15 @@
+{
+  "titel": "What if you fell into the Roblox void?",
+  "beschrijving": "The void is not bottomless: about 500 studs down, you get deleted. This is how fast you fall. Not affiliated with Roblox. #roblox #physics #whatif",
+  "vastgezetteReactie": "What should we test next: the spinning bar, a tower of loose blocks or a speed coil?",
+  "stem": {"naam": "am_fenrir", "nummer": 14, "snelheid": 1.0},
+  "dempen": 0.8,
+  "scenes": [
+    {"id": "hook", "stilstaandBeeld": 0.14, "gesproken": "You just got deleted! And the craziest part? You only fell for about two seconds!", "tekstInBeeld": "DELETED", "stilteVoor": 0.0, "stilteNa": 0.3, "geluid": ["gewist", "val-teller"]},
+    {"id": "bottom", "stilstaandBeeld": 0.5, "gesproken": "Because, surprise! The void has a bottom! It sits five hundred studs below you!", "stilteVoor": 0.12, "stilteNa": 0.3, "geluid": ["diepte"]},
+    {"id": "tower", "stilstaandBeeld": 0.8, "gesproken": "That is as deep as a forty story building! From the roof to the street!", "stilteVoor": 0.12, "stilteNa": 0.35, "geluid": ["toren"]},
+    {"id": "speed", "stilstaandBeeld": 0.88, "gesproken": "And the gravity is insane! You hit two hundred and seventy miles an hour! Faster than a bullet train!", "stilteVoor": 0.12, "stilteNa": 0.35, "geluid": ["razen"]},
+    {"id": "air", "stilstaandBeeld": 0.45, "gesproken": "On Earth, the air would stop you at one twenty! But in this game, there is no air!", "stilteVoor": 0.12, "stilteNa": 0.35, "geluid": ["luchtstroom"]},
+    {"id": "slip", "stilstaandBeeld": 0.6, "gesproken": "So whatever you do, stay away from the edge, do not slip, because...", "gesprokenAls": "So whatever you do, stay away from the edge, do not slip, because you just got deleted!", "stilteVoor": 0.12, "stilteNa": 0.05, "geluid": ["uitglijden"]}
+  ]
+}

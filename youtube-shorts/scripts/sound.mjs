@@ -107,6 +107,19 @@ Object.assign(FX, {
   'respawn': (d, sc) => { const x = S.buf(d), u = at(sc, 'jump') - 2 * F; [523, 659, 784, 1047].forEach((f, i) => put(x, S.shape(slide(0.45, f, f, 0.35), (t) => Math.exp(-t / 0.16)), 0.05 + i * 0.09, 1)); [0.15, 0.27, 0.38].forEach((t, i) => put(x, clack(420 + i * 120, 220 + i), t, 0.6)); put(x, slide(0.5, 190, 480, 0.5), u, 0.9); return {x: S.add(x, wind(d, (t) => 0.8 * smooth(u + 0.7, d, t), 224)), gain: 0.32, fade: 0.01}; },
 });
 
+/** Digitaal wissen: dalende toon in trapjes met glasachtige tikjes */
+const zap = (len, f0, f1, seed) => { const x = S.buf(len), r = S.rng(seed); let p = 0; for (let i = 0; i < x.length; i++) { const t = i / SR, u = Math.floor((t / len) * 22) / 22; p += (f0 * (f1 / f0) ** u) / SR; x[i] = (0.5 * Math.tanh(3 * Math.sin(2 * Math.PI * p)) + 0.12 * r()) * (1 - t / len) ** 1.3; } return S.filter(x, 'lp', 3800, 0.8); };
+const drone = (d, f, level) => S.buf(d).map((_, i) => { const t = i / SR; return level(t) * (Math.sin(2 * Math.PI * f * t) + 0.5 * Math.sin(2 * Math.PI * f * 1.503 * t) + 0.3 * Math.sin(2 * Math.PI * f * 2.01 * t)) * (0.8 + 0.2 * Math.sin(t * 9)); });
+Object.assign(FX, {
+  'gewist': () => { const x = S.buf(1.4); put(x, bang(0.5, 0.35), 0, 0.8); put(x, zap(0.9, 1100, 90, 230), 0.01, 0.9); for (let i = 0; i < 18; i++) put(x, clack(1500 + ((i * 577) % 1900), 231 + i, 0.09), 0.06 + i * 0.055, 0.34 * (1 - i / 24)); return {x, gain: 0.55}; },
+  'val-teller': (d, sc) => { const c = at(sc, 'part') + F, e = c + 2.26, x = wind(d, (t) => (t > c && t < e ? 0.55 * smooth(c, e, t) : 0), 250); for (let k = 0; k < 5; k++) put(x, clack(900 + k * 90, 251 + k, 0.08), c + k * 0.5, 0.5); return {x, gain: 0.32}; },
+  'diepte': (d, sc) => { const b = at(sc, 'bottom') - 4 * F, a = at(sc, 'five') - 2 * F, x = drone(d, 55, (t) => 0.7 * smooth(b, b + 0.35, t) * (1 - 0.6 * smooth(b + 0.6, d, t))); for (let k = 0; k < 9; k++) put(x, clack(1300 - k * 80, 260 + k, 0.07), a + k * 0.065, 0.5); return {x, gain: 0.3}; },
+  'toren': (d, sc) => { const e = at(sc, 'story') + 2 * F, x = S.buf(d); for (let k = 0; k < 40; k++) put(x, clack(260 + k * 14, 270 + k, 0.1), 0.1 + (e - 0.1) * ((k + 1) / 40) ** (1 / 0.85), 0.42); put(x, bang(0.4, 0.3), e + 0.02, 0.35); return {x, gain: 0.32}; },
+  'razen': (d, sc) => { const g = at(sc, 'gravity') - 2 * F, h = at(sc, 'hour'), q = at(sc, 'faster') - 8 * F, x = wind(d, (t) => 0.6 * smooth(g, h, t), 280); const tr = S.shape(S.add(S.filter(S.noise(d, 281), 'bp', 260, 0.9).map((v) => v * 2), drone(d, 98, () => 0.25)), (t) => Math.exp(-(((t - q - 0.75) / 0.42) ** 2))); return {x: S.add(x, tr), gain: 0.32}; },
+  'luchtstroom': (d, sc) => { const b = at(sc, 'but') - 3 * F, x = wind(d, (t) => (t < b ? 0.6 - 0.15 * smooth(0.2, b, t) : 0.12), 290); put(x, slide(0.4, 900, 180, 0.4), b, 1); return {x, gain: 0.34}; },
+  'uitglijden': (d, sc) => { const s = at(sc, 'slip') - 2 * F, x = wind(d, (t) => (t > s ? 0.75 * smooth(s, d, t) : 0), 300); put(x, S.shape(slide(0.22, 700, 1500, 0.5), (t) => 1 - t / 0.25), s, 1); put(x, slide(d - s, 1000, 260, 0.35), s + 0.1, 1); for (let k = 0; k < 4; k++) put(x, clack(330 + 60 * (k % 2), 301 + k, 0.12), 0.25 + k * 0.42, 0.5); return {x, gain: 0.3, fade: 0.01}; },
+});
+
 const total = Math.round(timing.totalFrames / timing.fps * SR), fx = new Float32Array(total);
 const v0 = readWavMono(join(ROOT, 'public', id, 'voice.wav')), voice = S.filter(resample(v0.samples, v0.rate, SR), 'hp', 80);
 timing.scenes.forEach((sc, i) => {

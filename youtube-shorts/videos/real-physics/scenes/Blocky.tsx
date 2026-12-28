@@ -12,22 +12,25 @@ export const plastic = (color: string, rough = 0.32) => once(`pl:${color}:${roug
 export const SKIN = '#f0a060', SHIRT = '#12b886', PANTS = '#2f3fbf', HAIR = '#6b2d14';
 export type Face = 'smile' | 'shock' | 'flat';
 export type Pose = {legs?: [number, number]; arms?: [number, number]; out?: number; head?: V3; lean?: number};
-const useSkin = (heat: number) => {
-  const m = useMemo(() => ({skin: plastic(SKIN).clone(), shirt: plastic(SHIRT).clone(), pants: plastic(PANTS).clone(), hair: plastic(HAIR).clone()}), []);
+/** Uiterlijk per video; zonder opgave het poppetje uit real-physics */
+export type Look = {skin: string; shirt: string; pants: string; hair: string; trim: string; cap?: boolean};
+const BASE: Look = {skin: SKIN, shirt: SHIRT, pants: PANTS, hair: HAIR, trim: '#ffd43b'};
+const useSkin = (heat: number, l: Look) => {
+  const m = useMemo(() => ({skin: plastic(l.skin).clone(), shirt: plastic(l.shirt).clone(), pants: plastic(l.pants).clone(), hair: plastic(l.hair).clone()}), [l]);
   for (const x of Object.values(m)) x.emissive.copy(heatColor(heat));
   return m;
 };
-const Head: React.FC<{face: Face; m: ReturnType<typeof useSkin>}> = ({face, m}) => {
+const Head: React.FC<{face: Face; m: ReturnType<typeof useSkin>; cap?: boolean}> = ({face, m, cap}) => {
   const black = plastic('#0b0b10', 0.2), white = once('eyeW', () => new THREE.MeshBasicMaterial({color: '#ffffff'})), wide = face === 'shock' ? 1.45 : 1;
   const eye = once('eye', () => new THREE.CapsuleGeometry(0.085, 0.13, 6, 16)), dot = once('dot', () => new THREE.SphereGeometry(0.032, 10, 8)), o = once('mO', () => new THREE.SphereGeometry(0.16, 24, 16)), arc = once('mA', () => new THREE.TorusGeometry(0.24, 0.045, 10, 30, Math.PI)), flat = once('mF', () => new THREE.CapsuleGeometry(0.045, 0.34, 6, 10).rotateZ(Math.PI / 2));
-  return <group><Mesh g={box(1.22, 1.16, 1.16, 0.24)} m={m.skin} p={[0, 0.58, 0]} /><Mesh g={box(1.34, 0.42, 1.28, 0.16)} m={m.hair} p={[0, 1.1, -0.02]} /><Mesh g={box(1.34, 0.8, 0.36, 0.14)} m={m.hair} p={[0, 0.86, -0.48]} />
+  return <group><Mesh g={box(1.22, 1.16, 1.16, 0.24)} m={m.skin} p={[0, 0.58, 0]} /><Mesh g={box(1.34, 0.42, 1.28, 0.16)} m={m.hair} p={[0, 1.1, -0.02]} /><Mesh g={box(1.34, 0.8, 0.36, 0.14)} m={m.hair} p={[0, 0.86, -0.48]} />{cap && <Mesh g={box(1.2, 0.14, 0.7, 0.06)} m={m.hair} p={[0, 1.0, 0.86]} />}
     {[-0.27, 0.27].map((x) => <group key={x} position={[x, 0.66, 0.585]} scale={[wide, wide, 0.4]}><Mesh g={eye} m={black} noShadow /><Mesh g={dot} m={white} p={[0.03, 0.07, 0.085]} noShadow /></group>)}
     {face === 'shock' ? <Mesh g={o} m={black} p={[0, 0.29, 0.56]} s={[1, 1.15, 0.35]} noShadow /> : face === 'smile' ? <Mesh g={arc} m={black} p={[0, 0.4, 0.58]} r={[0, 0, Math.PI]} noShadow /> : <Mesh g={flat} m={black} p={[0, 0.3, 0.58]} noShadow />}
   </group>;
 };
 /** broken = seconden sinds de benen losschoten (undefined = heel) */
-export const Blocky: React.FC<{pose?: Pose; face?: Face; squash?: number; broken?: number; twitch?: number; heat?: number; near?: number}> = ({pose = {}, face = 'smile', squash = 0, broken, twitch = 0, heat = 0, near = 1}) => {
-  const m = useSkin(heat), {legs = [0, 0], arms = [0, 0], out = 0, head = [0, 0, 0], lean = 0} = pose, b = broken, leg = box(0.96, 2, 0.98, 0.1), arm = box(0.9, 2, 0.94, 0.12);
+export const Blocky: React.FC<{pose?: Pose; face?: Face; squash?: number; broken?: number; twitch?: number; heat?: number; near?: number; look?: Look}> = ({pose = {}, face = 'smile', squash = 0, broken, twitch = 0, heat = 0, near = 1, look = BASE}) => {
+  const m = useSkin(heat, look), {legs = [0, 0], arms = [0, 0], out = 0, head = [0, 0, 0], lean = 0} = pose, b = broken, leg = box(0.96, 2, 0.98, 0.1), arm = box(0.9, 2, 0.94, 0.12);
   const hop = (t: number, T: number, h: number) => { if (t < T) { const p = t / T; return h * 4 * p * (1 - p); } const p = (t - T) / (T * 0.55); return p < 1 ? h * 0.22 * 4 * p * (1 - p) : 0; };
   let up = 2; if (b !== undefined) up = b < 0.2 ? 2 * (1 - (b / 0.2) ** 2) : hop(b - 0.2, 0.2, 0.5) * 0.7;
   const wob = b === undefined ? 0 : Math.sin(b * 17) * 0.13 * Math.exp(-b * 3) * smooth(0.12, 0.3, b);
@@ -41,9 +44,9 @@ export const Blocky: React.FC<{pose?: Pose; face?: Face; squash?: number; broken
       })}
       <group position={[0, up, 0]} rotation={[lean, 0, wob]}>
         <Mesh g={box(2, 2, 1, 0.12)} m={m.shirt} p={[0, 1, 0]} />
-        <Mesh g={box(2.04, 0.3, 1.04, 0.06)} m={plastic('#ffd43b')} p={[0, 1.2, 0]} /><Mesh g={box(2.04, 0.12, 1.04, 0.05)} m={plastic('#ffffff')} p={[0, 0.9, 0]} />
+        <Mesh g={box(2.04, 0.3, 1.04, 0.06)} m={plastic(look.trim)} p={[0, 1.2, 0]} /><Mesh g={box(2.04, 0.12, 1.04, 0.05)} m={plastic('#ffffff')} p={[0, 0.9, 0]} />
         {([-1, 1] as const).map((s, i) => <group key={s} position={[s * 1.47, 1.8, 0]} rotation={[arms[i], 0, s * out]}><Mesh g={arm} m={m.skin} p={[0, -0.8, 0]} /><Mesh g={box(0.98, 0.72, 1.02, 0.12)} m={m.shirt} p={[0, -0.12, 0]} /></group>)}
-        <group position={[0, 2, 0]} rotation={head}><Head face={face} m={m} /></group>
+        <group position={[0, 2, 0]} rotation={head}><Head face={face} m={m} cap={look.cap} /></group>
       </group>
     </group>
   );
