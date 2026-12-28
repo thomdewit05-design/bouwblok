@@ -1,0 +1,415 @@
+{
+ "fps": 30,
+ "totalFrames": 757,
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "frames": 116,
+   "voiceStart": 0,
+   "voiceEnd": 3.50725,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0,
+     "end": 0.19
+    },
+    {
+     "text": "tire",
+     "start": 0.19,
+     "end": 0.51
+    },
+    {
+     "text": "just",
+     "start": 0.51,
+     "end": 0.87
+    },
+    {
+     "text": "exploded.",
+     "start": 0.87,
+     "end": 1.91
+    },
+    {
+     "text": "And",
+     "start": 1.91,
+     "end": 2.065
+    },
+    {
+     "text": "you",
+     "start": 2.065,
+     "end": 2.22
+    },
+    {
+     "text": "never",
+     "start": 2.22,
+     "end": 2.49
+    },
+    {
+     "text": "saw",
+     "start": 2.49,
+     "end": 2.89
+    },
+    {
+     "text": "it",
+     "start": 2.89,
+     "end": 3.05
+    },
+    {
+     "text": "coming.",
+     "start": 3.05,
+     "end": 3.507
+    }
+   ]
+  },
+  {
+   "id": "patch",
+   "from": 116,
+   "frames": 127,
+   "voiceStart": 4.116666666666667,
+   "voiceEnd": 7.69425,
+   "words": [
+    {
+     "text": "Each",
+     "start": 4.117,
+     "end": 4.307
+    },
+    {
+     "text": "tire",
+     "start": 4.307,
+     "end": 4.587
+    },
+    {
+     "text": "holds",
+     "start": 4.587,
+     "end": 4.907
+    },
+    {
+     "text": "the",
+     "start": 4.907,
+     "end": 5.147
+    },
+    {
+     "text": "road",
+     "start": 5.147,
+     "end": 5.387
+    },
+    {
+     "text": "with",
+     "start": 5.387,
+     "end": 5.747
+    },
+    {
+     "text": "a",
+     "start": 5.747,
+     "end": 5.907
+    },
+    {
+     "text": "patch",
+     "start": 5.907,
+     "end": 6.247
+    },
+    {
+     "text": "the",
+     "start": 6.247,
+     "end": 6.547
+    },
+    {
+     "text": "size",
+     "start": 6.547,
+     "end": 6.867
+    },
+    {
+     "text": "of",
+     "start": 6.867,
+     "end": 7.047
+    },
+    {
+     "text": "your",
+     "start": 7.047,
+     "end": 7.237
+    },
+    {
+     "text": "hand.",
+     "start": 7.237,
+     "end": 7.694
+    }
+   ]
+  },
+  {
+   "id": "low",
+   "from": 243,
+   "frames": 164,
+   "voiceStart": 8.25,
+   "voiceEnd": 13.169875000000001,
+   "words": [
+    {
+     "text": "Lose",
+     "start": 8.25,
+     "end": 8.46
+    },
+    {
+     "text": "half",
+     "start": 8.46,
+     "end": 8.78
+    },
+    {
+     "text": "the",
+     "start": 8.78,
+     "end": 9
+    },
+    {
+     "text": "air,",
+     "start": 9,
+     "end": 9.42
+    },
+    {
+     "text": "and",
+     "start": 9.42,
+     "end": 9.575
+    },
+    {
+     "text": "nothing",
+     "start": 9.575,
+     "end": 9.87
+    },
+    {
+     "text": "looks",
+     "start": 9.87,
+     "end": 10.095
+    },
+    {
+     "text": "wrong.",
+     "start": 10.095,
+     "end": 10.83
+    },
+    {
+     "text": "But",
+     "start": 10.83,
+     "end": 10.985
+    },
+    {
+     "text": "the",
+     "start": 10.985,
+     "end": 11.14
+    },
+    {
+     "text": "sidewalls",
+     "start": 11.14,
+     "end": 11.74
+    },
+    {
+     "text": "fold",
+     "start": 11.74,
+     "end": 11.98
+    },
+    {
+     "text": "with",
+     "start": 11.98,
+     "end": 12.36
+    },
+    {
+     "text": "every",
+     "start": 12.36,
+     "end": 12.7
+    },
+    {
+     "text": "turn.",
+     "start": 12.7,
+     "end": 13.17
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "from": 407,
+   "frames": 160,
+   "voiceStart": 13.716666666666667,
+   "voiceEnd": 18.5105,
+   "words": [
+    {
+     "text": "At",
+     "start": 13.717,
+     "end": 13.867
+    },
+    {
+     "text": "highway",
+     "start": 13.867,
+     "end": 14.162
+    },
+    {
+     "text": "speed,",
+     "start": 14.162,
+     "end": 14.847
+    },
+    {
+     "text": "that",
+     "start": 14.847,
+     "end": 15.037
+    },
+    {
+     "text": "is",
+     "start": 15.037,
+     "end": 15.157
+    },
+    {
+     "text": "eight",
+     "start": 15.157,
+     "end": 15.382
+    },
+    {
+     "text": "hundred",
+     "start": 15.382,
+     "end": 15.677
+    },
+    {
+     "text": "times",
+     "start": 15.677,
+     "end": 16.167
+    },
+    {
+     "text": "a",
+     "start": 16.167,
+     "end": 16.387
+    },
+    {
+     "text": "minute.",
+     "start": 16.387,
+     "end": 16.907
+    },
+    {
+     "text": "And",
+     "start": 16.907,
+     "end": 17.062
+    },
+    {
+     "text": "every",
+     "start": 17.062,
+     "end": 17.307
+    },
+    {
+     "text": "fold",
+     "start": 17.307,
+     "end": 17.627
+    },
+    {
+     "text": "makes",
+     "start": 17.627,
+     "end": 17.987
+    },
+    {
+     "text": "heat.",
+     "start": 17.987,
+     "end": 18.511
+    }
+   ]
+  },
+  {
+   "id": "peel",
+   "from": 567,
+   "frames": 116,
+   "voiceStart": 19.049999999999997,
+   "voiceEnd": 22.263916666666663,
+   "words": [
+    {
+     "text": "Inside,",
+     "start": 19.05,
+     "end": 19.77
+    },
+    {
+     "text": "the",
+     "start": 19.77,
+     "end": 19.925
+    },
+    {
+     "text": "rubber",
+     "start": 19.925,
+     "end": 20.185
+    },
+    {
+     "text": "slowly",
+     "start": 20.185,
+     "end": 20.46
+    },
+    {
+     "text": "lets",
+     "start": 20.46,
+     "end": 20.9
+    },
+    {
+     "text": "go",
+     "start": 20.9,
+     "end": 21.14
+    },
+    {
+     "text": "of",
+     "start": 21.14,
+     "end": 21.26
+    },
+    {
+     "text": "the",
+     "start": 21.26,
+     "end": 21.415
+    },
+    {
+     "text": "steel",
+     "start": 21.415,
+     "end": 21.64
+    },
+    {
+     "text": "belts.",
+     "start": 21.64,
+     "end": 22.264
+    }
+   ]
+  },
+  {
+   "id": "bump",
+   "from": 683,
+   "frames": 74,
+   "voiceStart": 23.116666666666667,
+   "voiceEnd": 25.189666666666668,
+   "words": [
+    {
+     "text": "Now",
+     "start": 23.117,
+     "end": 23.307
+    },
+    {
+     "text": "all",
+     "start": 23.307,
+     "end": 23.487
+    },
+    {
+     "text": "it",
+     "start": 23.487,
+     "end": 23.607
+    },
+    {
+     "text": "takes",
+     "start": 23.607,
+     "end": 23.832
+    },
+    {
+     "text": "is",
+     "start": 23.832,
+     "end": 24.047
+    },
+    {
+     "text": "one",
+     "start": 24.047,
+     "end": 24.327
+    },
+    {
+     "text": "bump,",
+     "start": 24.327,
+     "end": 25.027
+    },
+    {
+     "text": "and...",
+     "start": 25.027,
+     "end": 25.182
+    }
+   ]
+  }
+ ]
+}

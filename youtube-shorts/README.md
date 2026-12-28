@@ -1,6 +1,6 @@
 # YouTube Shorts-maker
 
-Maakt verticale YouTube Shorts (1080x1920, 30 beelden per seconde) vanuit code. Er zijn nu drie video's: `engine-oil`, `brakes` en `coolant`. Dit staat los van de Bouwblok-app in dezelfde repo.
+Maakt verticale YouTube Shorts (1080x1920, 30 beelden per seconde) vanuit code. Er zijn nu vier video's: `engine-oil`, `brakes`, `coolant` en `tires`. Dit staat los van de Bouwblok-app in dezelfde repo.
 
 ## Eenmalig klaarzetten
 

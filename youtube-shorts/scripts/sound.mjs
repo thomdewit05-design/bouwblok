@@ -77,6 +77,21 @@ Object.assign(FX, {
   'slang-kraakt': (d, sc) => { const a = at(sc, 'and', 1) - 0.1; return {x: S.add(creak(d, (t) => 0.8 * smooth(a, d, t), (t) => 22 + 70 * smooth(a, d, t), 108), hiss(d, (t) => 0.5 * smooth(a, d, t), 3000, 109)), gain: 0.15, fade: 0.01}; },
 });
 
+/** Doffe klappen van een band die dubbelvouwt: rate slagen per seconde */
+const thumps = (d, rate, level, seed) => { const r = S.rng(seed), x = S.buf(d); let ph = 0; for (let i = 0; i < x.length; i++) { const t = i / SR; ph += rate(t) / SR; const p = (ph % 1) / rate(t); x[i] = level(t) * (Math.sin(2 * Math.PI * (82 * p + 1.1 * (1 - Math.exp(-p * 50)))) * Math.exp(-p / 0.06) * 1.2 + r() * 0.35 * Math.exp(-p / 0.02)); } return S.add(x, S.filter(x, 'bp', 420, 1.2).map((v) => v * 1.4)); };
+const put = (x, k, t, g) => { k.forEach((v, i) => { const q = Math.round(t * SR) + i; if (q < x.length) x[q] += v * g; }); return x; };
+Object.assign(FX, {
+  'knal-band': () => ({x: S.add(bang(0.9, 0.7).map((v) => v * 1.3), hiss(0.9, (t) => 1.8 * Math.exp(-t / 0.16), 900, 121), S.shape(S.filter(S.noise(0.9, 122), 'lp', 260), (t) => 3 * Math.exp(-t / 0.2))), gain: 0.75}),
+  'velg-schuurt': (d, sc) => { const c = at(sc, 'and') - 0.1; return {x: S.add(thumps(d, (t) => 11 - 3 * smooth(0.3, d, t), (t) => 0.75 * smooth(0.25, 0.5, t), 123), S.scrape(d, (t) => 0.75 * smooth(c - 0.05, c + 0.05, t), 124), road(d, (t) => 0.7 * smooth(0.2, 0.6, t), 125)), gain: 0.3, fade: 0.01}; },
+  'band-rolt': (d) => ({x: road(d, () => 0.42, 126), gain: 0.32}),
+  'lucht-lekt': (d, sc) => { const a = at(sc, 'half') - 0.1; return {x: S.add(hiss(d, (t) => smooth(a, a + 0.05, t) * (1 - smooth(a + 0.75, a + 1.1, t)), 4300, 127).map((v) => v * 0.8), road(d, () => 0.35, 128)), gain: 0.32}; },
+  // Beide ritmes lopen gelijk met het beeld: 21 en 9 frames per omwenteling
+  'walken': (d, sc) => { const a = at(sc, 'but') - 0.1; return {x: thumps(d, () => 30 / 21, (t) => (t > a ? 1 : 0), 129), gain: 0.5}; },
+  'walken-snel': (d, sc) => { const a = at(sc, 'and') - 0.1; return {x: S.add(road(d, (t) => 0.8 - 0.35 * smooth(a, a + 0.1, t), 130), thumps(d, (t) => (t < a ? 13 : 30 / 9), (t) => (t < a ? 0.3 : 0.95), 131)), gain: 0.36}; },
+  'loslaten': (d, sc) => { const a = at(sc, 'rubber'), b = at(sc, 'go'); return {x: S.add(creak(d, (t) => 0.9 * smooth(a, a + 0.3, t) * (1 - smooth(b + 0.8, d, t)), (t) => 30 + 90 * smooth(a, b + 0.5, t), 132), S.crackle(d, 22, 133).map((v) => v * 0.5), rub(d, (t) => 0.7 * smooth(b - 0.1, b + 0.3, t), 700, 134)), gain: 0.27}; },
+  'naar-hobbel': (d) => ({x: S.add(road(d, (t) => 0.8 - 0.6 * smooth(d - 1.15, d - 0.3, t), 135), S.shape(S.buf(d).map((_, i) => { const t = i / SR; return Math.sin(2 * Math.PI * (150 * t - 24 * t * t)); }), (t) => 0.35 * smooth(d - 1.2, d - 0.1, t))), gain: 0.36, fade: 0.01}),
+});
+
 const total = Math.round(timing.totalFrames / timing.fps * SR), fx = new Float32Array(total);
 const v0 = readWavMono(join(ROOT, 'public', id, 'voice.wav')), voice = S.filter(resample(v0.samples, v0.rate, SR), 'hp', 80);
 timing.scenes.forEach((sc, i) => {

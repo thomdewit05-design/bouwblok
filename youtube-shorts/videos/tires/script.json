@@ -1,0 +1,21 @@
+{
+  "titel": "What if you never checked your tire pressure?",
+  "beschrijving": "How a tire that is low on air cooks itself from the inside until it blows. #cars #tires #whatif",
+  "vastgezetteReactie": "What should we destroy next: the clutch, the battery or the timing belt?",
+  "stem": {"naam": "am_michael", "nummer": 16, "snelheid": 0.92},
+  "dempen": 0.8,
+  "scenes": [
+    {"id": "hook", "stilstaandBeeld": 0.2, "gesproken": "Your tire just exploded. And you never saw it coming.", "tekstInBeeld": "BLOWOUT",
+     "stilteVoor": 0.0, "stilteNa": 0.35, "geluid": ["knal-band", "velg-schuurt"]},
+    {"id": "patch", "stilstaandBeeld": 0.85, "gesproken": "Each tire holds the road with a patch the size of your hand.",
+     "stilteVoor": 0.25, "stilteNa": 0.4, "geluid": ["overgang", "band-rolt"]},
+    {"id": "low", "stilstaandBeeld": 0.8, "gesproken": "Lose half the air, and nothing looks wrong. But the sidewalls fold with every turn.",
+     "stilteVoor": 0.15, "stilteNa": 0.4, "geluid": ["lucht-lekt", "walken"]},
+    {"id": "heat", "stilstaandBeeld": 0.7, "gesproken": "At highway speed, that is eight hundred times a minute. And every fold makes heat.",
+     "stilteVoor": 0.15, "stilteNa": 0.4, "geluid": ["walken-snel", "gloed"]},
+    {"id": "peel", "stilstaandBeeld": 0.8, "gesproken": "Inside, the rubber slowly lets go of the steel belts.",
+     "stilteVoor": 0.15, "stilteNa": 0.5, "geluid": ["loslaten", "band-rolt"]},
+    {"id": "bump", "stilstaandBeeld": 0.75, "gesproken": "Now all it takes is one bump, and...", "gesprokenAls": "Now all it takes is one bump, and your tire just exploded.",
+     "stilteVoor": 0.35, "stilteNa": 0.05, "geluid": ["naar-hobbel"]}
+  ]
+}
