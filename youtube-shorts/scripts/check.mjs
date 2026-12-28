@@ -26,8 +26,8 @@ const {samples} = readWavMono(wav), sherpa = createRequire(import.meta.url)('she
 const asr = new sherpa.OfflineRecognizer({featConfig: {sampleRate: 16000, featureDim: 80}, modelConfig: {whisper: {encoder: join(WHISPER, 'base.en-encoder.int8.onnx'), decoder: join(WHISPER, 'base.en-decoder.int8.onnx'), language: 'en', task: 'transcribe', tailPaddings: 400}, tokens: join(WHISPER, 'base.en-tokens.txt'), numThreads: 4}});
 const hear = (y) => { const st = asr.createStream(); st.acceptWaveform({sampleRate: 16000, samples: y}); asr.decode(st); return asr.getResult(st).text.trim(); };
 // Whisper schrijft getallen soms als cijfers ("3mm"), het script gebruikt woorden
-const AS_WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve', mm: 'millimeters'};
-const norm = (t) => t.toLowerCase().replace(/would have/g, "would've").replace(/(\d)mm\b/g, '$1 mm').replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map((w) => AS_WORD[w] ?? w);
+const AS_WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve', 30: 'thirty', mm: 'millimeters'};
+const norm = (t) => t.toLowerCase().replace(/would have/g, "would've").replace(/(\d)mm\b/g, '$1 mm').replace(/-/g, ' ').replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map((w) => AS_WORD[w] ?? w);
 for (const s of timing.scenes) { // verstaat Whisper de stem ook met alle geluiden eronder?
   const x = samples.slice(Math.max(0, (s.voiceStart - 0.1) * 16000 | 0), (s.voiceEnd + 0.05) * 16000 | 0), y = new Float32Array(x.length + 16000); y.set(x, 8000);
   const text = hear(y), got = norm(text), want = norm(s.words.map((w) => w.text).join(' ')), hit = want.filter((w) => got.includes(w)).length / want.length;
