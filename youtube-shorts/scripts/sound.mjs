@@ -135,7 +135,7 @@ Object.assign(FX, {
   'salto': (d) => { const x = S.buf(d); put(x, slide(0.5, 260, 900, 0.45), F, 1); put(x, wind(0.7, (t) => 0.7 * Math.sin(Math.PI * t / 0.7), 431), 0.1, 1); put(x, clack(230, 432), 28 * F, 1.4); [523, 659, 784, 1047].forEach((f, i) => put(x, note(f, 0.45), 28 * F + 0.05 + i * 0.06, 0.8)); return {x, gain: 0.42, fade: 0.002}; },
   'mep-later': (d) => { const x = S.buf(d); put(x, slide(0.3, 300, 900, 0.3), 0, 1); return {x: bonk(x, 10 * F), gain: 0.62, fade: 0.002}; },
   // Zelfde tijden als in Turn: rennen, springen en landen vlak voor de klap van beeld 0
-  'aanloop': (d, sc) => { const c = at(sc, 'how') - 3 * F, l = d - 15 * F, j = l - 17 * F, x = bar(d, (t) => 0.5 + 0.5 * smooth(l, d, t)); for (let t = c; t < j; t += 0.12) put(x, clack(250 + 60 * ((t * 100) % 2), 435, 0.1), t, 0.6); put(x, slide(0.4, 260, 620, 0.4), j, 1); put(x, clack(220, 436), l, 1.2); put(x, slide(0.3, 500, 1000, 0.25), d - 0.3, 1); return {x, gain: 0.28, fade: 0.002}; },
+  'aanloop': (d, sc) => { const c = at(sc, 'how') - 3 * F, l = d - 15 * F, j = l - 17 * F, x = bar(d, (t) => 0.5 + 0.5 * smooth(l, d, t)); for (let t = c; t < j; t += 0.12) put(x, clack(250 + 60 * ((t * 100) % 2), 435, 0.1), t, 0.3); put(x, slide(0.4, 260, 620, 0.4), j, 0.45); put(x, clack(220, 436), l, 1.2); put(x, slide(0.3, 500, 1000, 0.25), d - 0.3, 1); return {x, gain: 0.28, fade: 0.002}; },
 });
 
 const total = Math.round(timing.totalFrames / timing.fps * SR), fx = new Float32Array(total);
