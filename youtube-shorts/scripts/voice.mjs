@@ -87,9 +87,11 @@ const outScenes = [], chunks = [];
 let rate = 24000, cursorFrame = 0;
 for (const sc of script.scenes) {
   const spoken = sc.gesprokenAls ?? sc.gesproken;
-  const audio = tts.generate({text: forTts(spoken), sid: script.stem.nummer, speed: script.stem.snelheid});
+  // Een scène mag een eigen stem hebben (dialoog). "toon" > 1 maakt de stem hoger zonder hem sneller te maken.
+  const stem = sc.stem ?? script.stem, toon = stem.toon ?? 1;
+  const audio = tts.generate({text: forTts(spoken), sid: stem.nummer, speed: stem.snelheid / toon});
   rate = audio.sampleRate;
-  let x = audio.samples;
+  let x = toon === 1 ? audio.samples : resample(audio.samples, Math.round(rate * toon), rate);
   const [a, b] = edges(x, rate);
   x = x.slice(a, b);
 

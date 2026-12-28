@@ -19,7 +19,7 @@ export const FONT = 'Anton';
 /** Veilige zone: links 5%, rechts 15% en onderaan 25% vrij */
 export const SAFE = {left: 54, width: 864};
 
-export const Subtitles: React.FC<{scenes: SceneTiming[]; fps: number; top?: number}> = ({scenes, fps, top = 1050}) => {
+export const Subtitles: React.FC<{scenes: SceneTiming[]; fps: number; top?: number; highlight?: Record<string, string>}> = ({scenes, fps, top = 1050, highlight}) => {
   const frame = useCurrentFrame(), t = (frame + 0.5) / fps;
   for (const s of scenes) {
     const chunks = chunkWords(s.words);
@@ -32,7 +32,7 @@ export const Subtitles: React.FC<{scenes: SceneTiming[]; fps: number; top?: numb
           <div style={{position: 'absolute', top, left: SAFE.left, width: SAFE.width, textAlign: 'center', transform: `scale(${pop})`, fontFamily: FONT, fontSize: size, whiteSpace: 'nowrap', lineHeight: 1.16, textTransform: 'uppercase', letterSpacing: 1, color: '#fff', textShadow: OUTLINE}}>
             {ch.map((w, i) => {
               const on = t >= w.start && (i === ch.length - 1 || t < ch[i + 1].start);
-              return <React.Fragment key={i}>{i ? ' ' : ''}<span style={{color: on ? '#ff8a1f' : '#fff', display: 'inline-block', margin: '0 7px'}}>{w.text.replace(/^\.+|[.,]+$/g, '')}</span></React.Fragment>;
+              return <React.Fragment key={i}>{i ? ' ' : ''}<span style={{color: on ? highlight?.[s.id] ?? '#ff8a1f' : '#fff', display: 'inline-block', margin: '0 7px'}}>{w.text.replace(/^\.+|[.,]+$/g, '')}</span></React.Fragment>;
             })}
           </div>
         </AbsoluteFill>

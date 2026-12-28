@@ -1,0 +1,200 @@
+{
+  "titel": "Noob vs Pro: the easiest obby ever",
+  "beschrijving": "It is literally one jump. A Roblox-style animated skit. Not affiliated with Roblox. #roblox #obby #noobvspro",
+  "vastgezetteReactie": "Be honest: are you the noob or the pro?",
+  "stem": {
+    "naam": "am_fenrir",
+    "nummer": 14,
+    "snelheid": 1.02
+  },
+  "dempen": 0.93,
+  "scenes": [
+    {
+      "id": "hook",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.12,
+      "gesproken": "Dude! It is literally one jump!",
+      "tekstInBeeld": "EASY OBBY",
+      "stilteVoor": 0.17,
+      "stilteNa": 0.3,
+      "geluid": [
+        "mep"
+      ]
+    },
+    {
+      "id": "excuse",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "The bar came out of nowhere!",
+      "stilteVoor": 0.3,
+      "stilteNa": 0.2,
+      "geluid": [
+        "plof"
+      ]
+    },
+    {
+      "id": "circle",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "It goes in a circle! It has one move!",
+      "stilteVoor": 0.1,
+      "stilteNa": 0.4,
+      "geluid": [
+        "balk"
+      ]
+    },
+    {
+      "id": "plan",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "Do not worry! I have a plan!",
+      "stilteVoor": 0.42,
+      "stilteNa": 0.3,
+      "geluid": [
+        "held"
+      ]
+    },
+    {
+      "id": "ohno",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "Oh no.",
+      "stilteVoor": 0.1,
+      "stilteNa": 0.35,
+      "geluid": [
+        "balk"
+      ]
+    },
+    {
+      "id": "ask",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.55,
+      "gesproken": "Excuse me, can you stop please?",
+      "stilteVoor": 0.35,
+      "stilteNa": 1.15,
+      "geluid": [
+        "balk-stopt"
+      ]
+    },
+    {
+      "id": "move",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.8,
+      "gesproken": "Step aside! Watch a professional!",
+      "stilteVoor": 0.2,
+      "stilteNa": 0.35,
+      "geluid": [
+        "bril"
+      ]
+    },
+    {
+      "id": "trick",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.2,
+      "gesproken": "And that is how it is done!",
+      "stilteVoor": 0.95,
+      "stilteNa": 0.15,
+      "geluid": [
+        "salto"
+      ]
+    },
+    {
+      "id": "again",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "It goes in a circle!",
+      "stilteVoor": 1.1,
+      "stilteNa": 0.35,
+      "geluid": [
+        "mep-later"
+      ]
+    },
+    {
+      "id": "nobody",
+      "stem": {
+        "naam": "am_fenrir",
+        "nummer": 14,
+        "snelheid": 1.02
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "Nobody saw that!",
+      "stilteVoor": 0.3,
+      "stilteNa": 0.25,
+      "geluid": [
+        "plof"
+      ]
+    },
+    {
+      "id": "saw",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.5,
+      "gesproken": "The whole internet saw that!",
+      "stilteVoor": 0.1,
+      "stilteNa": 0.35,
+      "geluid": [
+        "balk"
+      ]
+    },
+    {
+      "id": "turn",
+      "stem": {
+        "naam": "am_eric",
+        "nummer": 13,
+        "snelheid": 0.98,
+        "toon": 1.13
+      },
+      "stilstaandBeeld": 0.72,
+      "gesproken": "My turn! How hard can it be?",
+      "stilteVoor": 0.15,
+      "stilteNa": 0.85,
+      "geluid": [
+        "aanloop"
+      ]
+    }
+  ]
+}

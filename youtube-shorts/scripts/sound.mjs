@@ -120,6 +120,24 @@ Object.assign(FX, {
   'uitglijden': (d, sc) => { const s = at(sc, 'slip') - 2 * F, x = wind(d, (t) => (t > s ? 0.75 * smooth(s, d, t) : 0), 300); put(x, S.shape(slide(0.22, 700, 1500, 0.5), (t) => 1 - t / 0.25), s, 1); put(x, slide(d - s, 1000, 260, 0.35), s + 0.1, 1); for (let k = 0; k < 4; k++) put(x, clack(330 + 60 * (k % 2), 301 + k, 0.12), 0.25 + k * 0.42, 0.5); return {x, gain: 0.3, fade: 0.01}; },
 });
 
+/** Tekenfilmgeluiden: verende plof, klap met een "boing", fluittoon en vrolijke tonen */
+const boing = (len, f) => { const x = S.buf(len); let p = 0; for (let i = 0; i < x.length; i++) { const t = i / SR; p += f * (1 + 0.45 * Math.sin(2 * Math.PI * 13 * t) * Math.exp(-t * 4)) * (1 - 0.3 * t / len) / SR; x[i] = 0.6 * Math.sin(2 * Math.PI * p) * Math.exp(-t / (len * 0.35)); } return x; };
+const bonk = (x, t) => { put(x, bang(0.4, 0.3), t, 0.75); put(x, clack(330, 401), t, 1.3); put(x, clack(610, 402), t + 0.015, 0.8); put(x, boing(0.6, 190), t + 0.03, 0.55); return put(x, slide(0.75, 420, 1500, 0.3), t + 0.1, 1); };
+const bar = (d, level) => S.shape(S.filter(S.noise(d, 410), 'bp', 420, 1.1), (t) => level(t) * (0.35 + 0.65 * Math.max(0, Math.sin(2 * Math.PI * 0.8 * t)) ** 2));
+const note = (f, len = 0.3) => S.shape(slide(len, f, f, 0.4), (t) => Math.exp(-t / (len * 0.4)));
+Object.assign(FX, {
+  'mep': (d) => ({x: bonk(S.buf(d), 0), gain: 0.62, fade: 0.002}),
+  'plof': (d) => { const x = S.buf(d); put(x, slide(0.17, 1400, 420, 0.35), 0, 1); put(x, bang(0.4, 0.3), 5 * F, 0.8); put(x, clack(210, 420), 5 * F, 1.2); put(x, boing(0.5, 120), 6 * F, 0.6); return {x, gain: 0.6, fade: 0.002}; },
+  'balk': (d) => ({x: bar(d, () => 1), gain: 0.3}),
+  'held': (d) => { const x = S.buf(d); [392, 523, 659, 784].forEach((f, i) => put(x, note(f, 0.2), i * 0.06, 0.8)); return {x, gain: 0.2}; },
+  'balk-stopt': (d, sc) => { const s = at(sc, 'stop') + 5 * F, h = d - 17 * F, x = bar(d, (t) => (t < s ? 1 : 0)); put(x, creak(0.3, (t) => 1 - t / 0.3, (t) => 120 - 250 * t, 421), s - 0.1, 0.5); [0.55, 0.85].forEach((b, i) => put(x, clack(1250 - i * 250, 422 + i, 0.1), s + (h - s) * b - 0.1, 0.5)); put(x, slide(0.16, 300, 900, 0.4), h - 0.16, 1); bonk(x, h); return {x, gain: 0.6, fade: 0.002}; },
+  'bril': (d, sc) => { const p = at(sc, 'professional'), x = S.buf(d); for (let i = 0; i < 4; i++) put(x, clack(260, 425 + i, 0.12), 0.08 + i * 0.19, 0.5); put(x, slide(0.4, 1500, 500, 0.3), p - 0.3, 1); put(x, clack(1700, 430, 0.15), p + 0.15, 1); put(x, note(1568, 0.4), p + 0.17, 0.7); put(x, note(2093, 0.5), p + 0.24, 0.6); return {x, gain: 0.45}; },
+  'salto': (d) => { const x = S.buf(d); put(x, slide(0.5, 260, 900, 0.45), F, 1); put(x, wind(0.7, (t) => 0.7 * Math.sin(Math.PI * t / 0.7), 431), 0.1, 1); put(x, clack(230, 432), 28 * F, 1.4); [523, 659, 784, 1047].forEach((f, i) => put(x, note(f, 0.45), 28 * F + 0.05 + i * 0.06, 0.8)); return {x, gain: 0.42, fade: 0.002}; },
+  'mep-later': (d) => { const x = S.buf(d); put(x, slide(0.3, 300, 900, 0.3), 0, 1); return {x: bonk(x, 10 * F), gain: 0.62, fade: 0.002}; },
+  // Zelfde tijden als in Turn: rennen, springen en landen vlak voor de klap van beeld 0
+  'aanloop': (d, sc) => { const c = at(sc, 'how') - 3 * F, l = d - 15 * F, j = l - 17 * F, x = bar(d, (t) => 0.5 + 0.5 * smooth(l, d, t)); for (let t = c; t < j; t += 0.12) put(x, clack(250 + 60 * ((t * 100) % 2), 435, 0.1), t, 0.6); put(x, slide(0.4, 260, 620, 0.4), j, 1); put(x, clack(220, 436), l, 1.2); put(x, slide(0.3, 500, 1000, 0.25), d - 0.3, 1); return {x, gain: 0.28, fade: 0.002}; },
+});
+
 const total = Math.round(timing.totalFrames / timing.fps * SR), fx = new Float32Array(total);
 const v0 = readWavMono(join(ROOT, 'public', id, 'voice.wav')), voice = S.filter(resample(v0.samples, v0.rate, SR), 'hp', 80);
 timing.scenes.forEach((sc, i) => {
