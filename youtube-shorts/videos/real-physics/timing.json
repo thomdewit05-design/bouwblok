@@ -1,0 +1,450 @@
+{
+ "fps": 30,
+ "totalFrames": 790,
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "frames": 107,
+   "voiceStart": 0,
+   "voiceEnd": 3.218958333333333,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0,
+     "end": 0.19
+    },
+    {
+     "text": "legs",
+     "start": 0.19,
+     "end": 0.45
+    },
+    {
+     "text": "just",
+     "start": 0.45,
+     "end": 0.75
+    },
+    {
+     "text": "snapped",
+     "start": 0.75,
+     "end": 1.045
+    },
+    {
+     "text": "off.",
+     "start": 1.045,
+     "end": 1.68
+    },
+    {
+     "text": "And",
+     "start": 1.68,
+     "end": 1.835
+    },
+    {
+     "text": "all",
+     "start": 1.835,
+     "end": 1.99
+    },
+    {
+     "text": "you",
+     "start": 1.99,
+     "end": 2.19
+    },
+    {
+     "text": "did",
+     "start": 2.19,
+     "end": 2.43
+    },
+    {
+     "text": "was",
+     "start": 2.43,
+     "end": 2.65
+    },
+    {
+     "text": "jump.",
+     "start": 2.65,
+     "end": 3.219
+    }
+   ]
+  },
+  {
+   "id": "jump",
+   "from": 107,
+   "frames": 133,
+   "voiceStart": 3.766666666666667,
+   "voiceEnd": 7.584125,
+   "words": [
+    {
+     "text": "In",
+     "start": 3.767,
+     "end": 3.887
+    },
+    {
+     "text": "the",
+     "start": 3.887,
+     "end": 4.042
+    },
+    {
+     "text": "game,",
+     "start": 4.042,
+     "end": 4.437
+    },
+    {
+     "text": "you",
+     "start": 4.437,
+     "end": 4.592
+    },
+    {
+     "text": "jump",
+     "start": 4.592,
+     "end": 4.782
+    },
+    {
+     "text": "higher",
+     "start": 4.782,
+     "end": 5.097
+    },
+    {
+     "text": "than",
+     "start": 5.097,
+     "end": 5.297
+    },
+    {
+     "text": "your",
+     "start": 5.297,
+     "end": 5.487
+    },
+    {
+     "text": "own",
+     "start": 5.487,
+     "end": 5.657
+    },
+    {
+     "text": "head,",
+     "start": 5.657,
+     "end": 6.287
+    },
+    {
+     "text": "every",
+     "start": 6.287,
+     "end": 6.577
+    },
+    {
+     "text": "single",
+     "start": 6.577,
+     "end": 6.837
+    },
+    {
+     "text": "time.",
+     "start": 6.837,
+     "end": 7.584
+    }
+   ]
+  },
+  {
+   "id": "gravity",
+   "from": 240,
+   "frames": 124,
+   "voiceStart": 8.15,
+   "voiceEnd": 11.620958333333334,
+   "words": [
+    {
+     "text": "But",
+     "start": 8.15,
+     "end": 8.305
+    },
+    {
+     "text": "gravity",
+     "start": 8.305,
+     "end": 8.9
+    },
+    {
+     "text": "there",
+     "start": 8.9,
+     "end": 9.125
+    },
+    {
+     "text": "is",
+     "start": 9.125,
+     "end": 9.245
+    },
+    {
+     "text": "more",
+     "start": 9.245,
+     "end": 9.435
+    },
+    {
+     "text": "than",
+     "start": 9.435,
+     "end": 9.625
+    },
+    {
+     "text": "five",
+     "start": 9.625,
+     "end": 9.84
+    },
+    {
+     "text": "times",
+     "start": 9.84,
+     "end": 10.32
+    },
+    {
+     "text": "stronger",
+     "start": 10.32,
+     "end": 10.65
+    },
+    {
+     "text": "than",
+     "start": 10.65,
+     "end": 11.06
+    },
+    {
+     "text": "on",
+     "start": 11.06,
+     "end": 11.18
+    },
+    {
+     "text": "Earth.",
+     "start": 11.18,
+     "end": 11.621
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "from": 364,
+   "frames": 155,
+   "voiceStart": 12.283333333333333,
+   "voiceEnd": 16.848375,
+   "words": [
+    {
+     "text": "So",
+     "start": 12.283,
+     "end": 12.453
+    },
+    {
+     "text": "you",
+     "start": 12.453,
+     "end": 12.608
+    },
+    {
+     "text": "land",
+     "start": 12.608,
+     "end": 12.833
+    },
+    {
+     "text": "at",
+     "start": 12.833,
+     "end": 13.013
+    },
+    {
+     "text": "over",
+     "start": 13.013,
+     "end": 13.203
+    },
+    {
+     "text": "thirty",
+     "start": 13.203,
+     "end": 13.513
+    },
+    {
+     "text": "miles",
+     "start": 13.513,
+     "end": 13.853
+    },
+    {
+     "text": "an",
+     "start": 13.853,
+     "end": 14.153
+    },
+    {
+     "text": "hour,",
+     "start": 14.153,
+     "end": 14.753
+    },
+    {
+     "text": "like",
+     "start": 14.753,
+     "end": 14.943
+    },
+    {
+     "text": "falling",
+     "start": 14.943,
+     "end": 15.238
+    },
+    {
+     "text": "off",
+     "start": 15.238,
+     "end": 15.473
+    },
+    {
+     "text": "a",
+     "start": 15.473,
+     "end": 15.633
+    },
+    {
+     "text": "three",
+     "start": 15.633,
+     "end": 16.003
+    },
+    {
+     "text": "story",
+     "start": 16.003,
+     "end": 16.373
+    },
+    {
+     "text": "roof.",
+     "start": 16.373,
+     "end": 16.848
+    }
+   ]
+  },
+  {
+   "id": "lava",
+   "from": 519,
+   "frames": 185,
+   "voiceStart": 17.45,
+   "voiceEnd": 23.012416666666667,
+   "words": [
+    {
+     "text": "Miss",
+     "start": 17.45,
+     "end": 17.64
+    },
+    {
+     "text": "the",
+     "start": 17.64,
+     "end": 17.795
+    },
+    {
+     "text": "platform?",
+     "start": 17.795,
+     "end": 18.47
+    },
+    {
+     "text": "Lava",
+     "start": 18.47,
+     "end": 18.68
+    },
+    {
+     "text": "is",
+     "start": 18.68,
+     "end": 18.98
+    },
+    {
+     "text": "three",
+     "start": 18.98,
+     "end": 19.22
+    },
+    {
+     "text": "times",
+     "start": 19.22,
+     "end": 19.52
+    },
+    {
+     "text": "heavier",
+     "start": 19.52,
+     "end": 19.86
+    },
+    {
+     "text": "than",
+     "start": 19.86,
+     "end": 20.26
+    },
+    {
+     "text": "you,",
+     "start": 20.26,
+     "end": 20.71
+    },
+    {
+     "text": "so",
+     "start": 20.71,
+     "end": 20.84
+    },
+    {
+     "text": "you",
+     "start": 20.84,
+     "end": 21.02
+    },
+    {
+     "text": "would",
+     "start": 21.02,
+     "end": 21.245
+    },
+    {
+     "text": "float",
+     "start": 21.245,
+     "end": 21.47
+    },
+    {
+     "text": "on",
+     "start": 21.47,
+     "end": 21.64
+    },
+    {
+     "text": "top,",
+     "start": 21.64,
+     "end": 22.27
+    },
+    {
+     "text": "and",
+     "start": 22.27,
+     "end": 22.44
+    },
+    {
+     "text": "melt.",
+     "start": 22.44,
+     "end": 23.012
+    }
+   ]
+  },
+  {
+   "id": "again",
+   "from": 704,
+   "frames": 86,
+   "voiceStart": 23.666666666666664,
+   "voiceEnd": 26.291666666666657,
+   "words": [
+    {
+     "text": "So",
+     "start": 23.667,
+     "end": 23.817
+    },
+    {
+     "text": "you",
+     "start": 23.817,
+     "end": 23.977
+    },
+    {
+     "text": "respawn,",
+     "start": 23.977,
+     "end": 24.807
+    },
+    {
+     "text": "jump",
+     "start": 24.807,
+     "end": 24.997
+    },
+    {
+     "text": "one",
+     "start": 24.997,
+     "end": 25.237
+    },
+    {
+     "text": "more",
+     "start": 25.237,
+     "end": 25.457
+    },
+    {
+     "text": "time,",
+     "start": 25.457,
+     "end": 26.127
+    },
+    {
+     "text": "and...",
+     "start": 26.127,
+     "end": 26.282
+    }
+   ]
+  }
+ ]
+}

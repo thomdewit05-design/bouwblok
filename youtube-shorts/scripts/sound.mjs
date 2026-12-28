@@ -92,6 +92,21 @@ Object.assign(FX, {
   'naar-hobbel': (d) => ({x: S.add(road(d, (t) => 0.8 - 0.6 * smooth(d - 1.15, d - 0.3, t), 135), S.shape(S.buf(d).map((_, i) => { const t = i / SR; return Math.sin(2 * Math.PI * (150 * t - 24 * t * t)); }), (t) => 0.35 * smooth(d - 1.2, d - 0.1, t))), gain: 0.36, fade: 0.01}),
 });
 
+/** Holle plastic klap: korte tik met een paar resonanties */
+const clack = (f, seed, len = 0.28) => { const r = S.rng(seed), x = S.buf(len); for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = (Math.sin(2 * Math.PI * f * t) * Math.exp(-t / 0.035) + 0.6 * Math.sin(2 * Math.PI * f * 2.42 * t) * Math.exp(-t / 0.018) + r() * 0.6 * Math.exp(-t / 0.006)) * 0.8; } return x; };
+const slide = (len, f0, f1, level) => { const x = S.buf(len); let p = 0; for (let i = 0; i < x.length; i++) { const t = i / SR, u = t / len; p += (f0 * (f1 / f0) ** u) / SR; x[i] = level * Math.sin(2 * Math.PI * p) * Math.sin(Math.PI * Math.min(1, u * 1.02)) ** 0.6; } return x; };
+const wind = (d, level, seed) => S.shape(S.filter(S.noise(d, seed), 'bp', (t) => 300 + 1300 * level(t), 1), level);
+const F = 1 / 30;
+Object.assign(FX, {
+  'breuk': () => { const x = S.buf(1.2); put(x, bang(0.6, 0.45), 0, 1.0); [[0, 520], [0.03, 340], [0.07, 610]].forEach(([t, f], i) => put(x, clack(f, 140 + i), t, 1.1)); return {x, gain: 0.8}; },
+  'blokken': (d, sc) => { const x = S.buf(d), r = S.rng(150); for (let i = 0; i < 16; i++) put(x, clack(480 + 900 * Math.abs(r()), 151 + i, 0.15), 0.45 + 0.9 * (i / 16) + 0.04 * r(), 0.45 * (1 - i / 20)); put(x, clack(300, 170), 0.78, 0.9); put(x, clack(260, 171), 0.92, 0.9); put(x, clack(330, 172), at(sc, 'jump') + 0.4, 1); return {x, gain: 0.3}; },
+  'spelsprong': (d, sc) => { const x = S.buf(d); [['jump', 16], ['than', 44], ['single', 16]].forEach(([w, n], i) => { const t = at(sc, w) - 2 * F; put(x, slide(n * F * 0.6, 190, 520, 0.5), t, 1); put(x, clack(230, 180 + i), t + n * F, 1.2); }); return {x, gain: 0.3}; },
+  'twee-vallen': (d, sc) => { const g = at(sc, 'five') - 2 * F, a = g + 2 * Math.sqrt(18 / 196.2), b = g + 2 * Math.sqrt(18 / 35), x = wind(d, (t) => (t > g && t < b ? 0.5 * smooth(g, b, t) : 0), 190); put(x, clack(700, 191), g, 0.8); put(x, bang(0.5, 0.35), a, 1); put(x, clack(420, 192), a, 1.2); put(x, clack(230, 193), b, 0.9); return {x, gain: 0.45}; },
+  'harde-landing': (d, sc) => { const a = at(sc, 'land') - 6 * F, h = at(sc, 'hour'), c = at(sc, 'like') - 4 * F, e = c + 7 * F + Math.sqrt(80 / 35), x = wind(d, (t) => (t < h ? 0.7 * smooth(a, h, t) : t > c + 7 * F && t < e ? 0.9 * smooth(c, e, t) : 0), 200); put(x, bang(0.5, 0.35), h, 0.9); put(x, clack(300, 201), h, 1); put(x, bang(0.6, 0.45), e, 1.1); for (let i = 0; i < 7; i++) put(x, clack(420 + 90 * i, 202 + i, 0.15), e + 0.05 * i, 0.7); return {x, gain: 0.42}; },
+  'lava': (d, sc) => { const c = at(sc, 'lava') - 4 * F, m = at(sc, 'melt') - 0.4; return {x: S.add(S.bubbles(d, (t) => (t < c ? 3 : 13 + 10 * smooth(m, d, t)), 60, 260, 210), wind(d, (t) => (t < c ? 0.7 * smooth(0, c, t) : 0), 211), hiss(d, (t) => (t < c ? 0 : 1.1 * Math.exp(-(t - c) / 0.35) + 0.12 + 0.35 * smooth(m, d, t)), 3000, 212)), gain: 0.34}; },
+  'respawn': (d, sc) => { const x = S.buf(d), u = at(sc, 'jump') - 2 * F; [523, 659, 784, 1047].forEach((f, i) => put(x, S.shape(slide(0.45, f, f, 0.35), (t) => Math.exp(-t / 0.16)), 0.05 + i * 0.09, 1)); [0.15, 0.27, 0.38].forEach((t, i) => put(x, clack(420 + i * 120, 220 + i), t, 0.6)); put(x, slide(0.5, 190, 480, 0.5), u, 0.9); return {x: S.add(x, wind(d, (t) => 0.8 * smooth(u + 0.7, d, t), 224)), gain: 0.32, fade: 0.01}; },
+});
+
 const total = Math.round(timing.totalFrames / timing.fps * SR), fx = new Float32Array(total);
 const v0 = readWavMono(join(ROOT, 'public', id, 'voice.wav')), voice = S.filter(resample(v0.samples, v0.rate, SR), 'hp', 80);
 timing.scenes.forEach((sc, i) => {

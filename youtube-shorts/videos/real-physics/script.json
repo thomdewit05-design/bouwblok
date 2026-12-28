@@ -1,0 +1,15 @@
+{
+  "titel": "What if Roblox had real physics?",
+  "beschrijving": "Game gravity is over five times stronger than Earth's, so every jump should break your legs. Not affiliated with Roblox. #roblox #physics #whatif",
+  "vastgezetteReactie": "What should we test next: the void, the spinning bar or a tower of loose blocks?",
+  "stem": {"naam": "am_michael", "nummer": 16, "snelheid": 0.95},
+  "dempen": 0.8,
+  "scenes": [
+    {"id": "hook", "stilstaandBeeld": 0.25, "gesproken": "Your legs just snapped off. And all you did was jump.", "tekstInBeeld": "REAL PHYSICS", "stilteVoor": 0.0, "stilteNa": 0.35, "geluid": ["breuk", "blokken"]},
+    {"id": "jump", "stilstaandBeeld": 0.44, "gesproken": "In the game, you jump higher than your own head, every single time.", "stilteVoor": 0.2, "stilteNa": 0.4, "geluid": ["spelsprong"]},
+    {"id": "gravity", "stilstaandBeeld": 0.6, "gesproken": "But gravity there is more than five times stronger than on Earth.", "stilteVoor": 0.15, "stilteNa": 0.5, "geluid": ["twee-vallen"]},
+    {"id": "land", "stilstaandBeeld": 0.72, "gesproken": "So you land at over thirty miles an hour, like falling off a three story roof.", "stilteVoor": 0.15, "stilteNa": 0.45, "geluid": ["harde-landing"]},
+    {"id": "lava", "stilstaandBeeld": 0.75, "gesproken": "Miss the platform? Lava is three times heavier than you, so you would float on top, and melt.", "stilteVoor": 0.15, "stilteNa": 0.45, "geluid": ["lava"]},
+    {"id": "again", "stilstaandBeeld": 0.6, "gesproken": "So you respawn, jump one more time, and...", "gesprokenAls": "So you respawn, jump one more time, and your legs just snapped off.", "stilteVoor": 0.2, "stilteNa": 0.05, "geluid": ["respawn"]}
+  ]
+}
